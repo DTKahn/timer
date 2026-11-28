@@ -12,24 +12,24 @@ beforeEach(() => open.mockClear());
 afterEach(() => jest.restoreAllMocks());
 
 describe('the About row in Settings', () => {
-  it('shows "About Color Chime" as a link', () => {
-    render(<AboutLink />);
+  it('shows "About Color Chime" as a link', async () => {
+    await render(<AboutLink />);
     expect(screen.getByRole('link', { name: 'About Color Chime' })).toBeTruthy();
   });
 
-  it('opens the about page in the browser on iOS and Android', () => {
+  it('opens the about page in the browser on iOS and Android', async () => {
     jest.replaceProperty(Platform, 'OS', 'ios');
-    render(<AboutLink />);
-    fireEvent.press(screen.getByRole('link', { name: 'About Color Chime' }));
+    await render(<AboutLink />);
+    await fireEvent.press(screen.getByRole('link', { name: 'About Color Chime' }));
     expect(open).toHaveBeenCalledWith('https://colorchime.com/about');
   });
 
-  it('is a plain link to /about on the web', () => {
+  it('is a plain link to /about on the web', async () => {
     jest.replaceProperty(Platform, 'OS', 'web');
-    render(<AboutLink />);
+    await render(<AboutLink />);
     const link = screen.getByRole('link', { name: 'About Color Chime' });
     expect(link.props.href).toBe('/about');
-    fireEvent.press(link);
+    await fireEvent.press(link);
     expect(open).not.toHaveBeenCalled();
   });
 });
