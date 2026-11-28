@@ -32,7 +32,10 @@ Each item has a short **slug**. That slug is also the item's branch name and app
   - `.gitignore` ignores every `.env*` file. Narrow it to `.env*.local`.
   - Three lint warnings (`require()` imports) in `src/analytics/__tests__/start-analytics.web.test.ts`.
   - Check `dtkahn.github.io/timer/settings` in a real browser. It should land on `colorchime.com/settings`.
-  - **Housekeeping:** remove merged worktrees (`vercel-hosting`, `pickers-survive-rotation`, `roadmap`). Delete merged remote branches (`posthog-analytics`, `seo-basics`, `unmask-duration-inputs`, `worktree-vercel-hosting`). Check the three `worktree-agent-*` branches against the `paper-*` branches before removing them.
+  - **Housekeeping:** remove merged worktrees (`vercel-hosting`, `pickers-survive-rotation`, `roadmap`). Check the three `worktree-agent-*` branches against the `paper-*` branches before removing them. Merged branches on GitHub were deleted on Nov 28.
+  - Two unmerged GitHub branches from earlier sessions: decide whether their work is still wanted, since main has moved on, then merge or delete them.
+    - `claude/magical-thompson-q2719v` (Nov 11): lay out the timer from its measured size; fit small screens and match the page background.
+    - `claude/sound-selection-delay-jbp0ze` (Oct 8): preload sounds when the picker opens.
 - **`staging-workflow`: decide how staging is used.**
   - The `staging` branch is still at 0.12.10, and recent work went straight from feature branches to `main`.
   - Either make "merge to `staging`, try it, then merge to `main`" the routine, or drop `staging` and rely on each branch's preview link.
