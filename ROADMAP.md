@@ -13,7 +13,7 @@ Each item has a short **slug**. That slug is also the item's branch name and app
 
 ## In progress
 
-- **`about-page`: an About page for search and AI assistants.** A hand-written page at `/about`, written to parents in Daniel's voice, reached from one row in Settings, the sitemap and `llms.txt`. The timer screen doesn't change. Who it's for and what it may claim are in `docs/audience.md`. Spec: `docs/superpowers/specs/2026-11-28-about-page-design.md` (awaiting approval).
+- **`about-page`: an About page for search and AI assistants.** A hand-written page at `/about`, written to parents in Daniel's voice, reached from one row in Settings, the sitemap and `llms.txt`. The timer screen doesn't change. Who it's for and what it may claim are in `docs/audience.md`. Spec and plan are in `docs/superpowers/` (approved Nov 28).
 - **`paper-collage`: construction-paper look.** A hand-made, cut-paper style for the timer.
   - Spikes on `paper-a-svg` (SVG paper pieces), `paper-b-skia` (Skia) and `paper-c-images` (pre-drawn images). `paper-collage` is ahead of them.
   - No spec yet.
@@ -48,6 +48,8 @@ Each item has a short **slug**. That slug is also the item's branch name and app
   - **Before starting, Daniel:** run a trademark search for "Color Chime" and "Colour Chime".
   - **Must happen before** `ios-testflight` or `android-play-store`.
 
+- **`search-query-review`: check what people actually search for.** About four weeks after `about-page` ships (around Dec 26, 2026), look at the real search queries in Google Search Console and Bing Webmaster Tools, update the word list in `docs/audience.md`, and adjust the About page's headings to match.
+
 ## Later
 
 - **`ios-testflight`:** ship iOS through TestFlight with EAS.
@@ -58,7 +60,7 @@ Each item has a short **slug**. That slug is also the item's branch name and app
   - The native app still has Expo's placeholder icon: `assets/images/icon.png`, `assets/expo.icon`, the `android-icon-*` files and `splash-icon.png`.
   - Replace both sets together. **Must happen before** `ios-testflight` or `android-play-store`.
 - **`store-listings`:** App Store and Google Play listings. "Color Chime: Visual Timer" in the US; "Colour Chime" listings for en-GB, en-CA and en-AU.
-  - **Decide:** list it as a kids' app (Apple's Kids Category, Google Play's Families program) or as a tool for parents and teachers. The kids' categories restrict third-party analytics and links out of the app, which ties in with `analytics-privacy`. The same framing affects the AI app-directory idea below.
+  - **Decided Nov 28:** listed as a tool for parents, not in Apple's Kids Category or Google Play's Families program (see `docs/audience.md`). Use the About page as the Marketing URL (App Store) and Website (Google Play), and add store badges to it once the listings exist.
 - **`live-activity-widget`:** a Live Activity (Dynamic Island and Lock Screen) and a home-screen widget, through a Swift WidgetKit target added with `@bacons/apple-targets`.
 - **`synced-preferences`:** settings, favorites and history that follow a person across devices. Needs accounts or sync, and a privacy review, since the audience is kids.
   - Accounts would be optional. When they arrive, update the "no accounts" and "no sign-up" wording in `public/llms.txt` (Privacy) and in the link-preview description in `public/index.html`, along with the privacy page.

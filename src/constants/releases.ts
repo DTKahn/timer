@@ -11,6 +11,15 @@ export type Release = {
 /** Newest first. Add an entry for every release and match `version` in app.json. */
 export const RELEASES: Release[] = [
   {
+    version: '0.15.0',
+    date: 'Nov 28, 2026, 15:45',
+    name: 'An About page',
+    changes: [
+      'There’s a new About page that explains what Color Chime is and how families use it.',
+      'Settings has a link to it.',
+    ],
+  },
+  {
     version: '0.14.6',
     date: 'Nov 27, 2026, 13:22',
     name: 'Behind-the-scenes updates',

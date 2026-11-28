@@ -1,6 +1,6 @@
 # About page — design
 
-Slug: `about-page`. Not yet approved.
+Slug: `about-page`. Approved by Daniel on Nov 28, 2026.
 
 ## Why
 
