@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--
+      A plain page, not part of the app: it reads in full without JavaScript, so search engines and
+      AI assistants see all of it. Vercel serves it at /about. Who it's written for, and what it may
+      claim, is in docs/audience.md; src/__tests__/public-text.test.ts blocks the phrases we never use.
+    -->
+    <title>About Color Chime – A Visual Timer for Kids, Made by a Parent</title>
+    <meta name="description" content="Color Chime is a free visual timer parents use with young kids for toothbrushing, mornings, leaving the playground and bedtime. Made by a dad for his toddler. No download, no account, no ads." />
+    <link rel="canonical" href="https://colorchime.com/about" />
+    <meta name="application-name" content="Color Chime" />
+    <meta name="theme-color" content="#E9ECEF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141619" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/png" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Color Chime" />
+    <meta property="og:url" content="https://colorchime.com/about" />
+    <meta property="og:title" content="About Color Chime – A Visual Timer for Kids, Made by a Parent" />
+    <meta property="og:description" content="A free visual timer for toothbrushing, mornings, leaving the playground and bedtime. Made by a dad for his toddler." />
+    <meta property="og:image" content="https://colorchime.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A timer dial two-thirds full of red, next to the words Color Chime, a colorful visual timer for kids." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        "name": "About Color Chime",
+        "url": "https://colorchime.com/about",
+        "description": "Why Color Chime was made, how it works, and the everyday moments parents use it for.",
+        "author": { "@type": "Person", "name": "Daniel" },
+        "about": {
+          "@type": "WebApplication",
+          "name": "Color Chime",
+          "url": "https://colorchime.com/",
+          "description": "A free visual timer parents use with young kids. Pick a time, a color and a sound; the color shrinks as time runs out, and a chime plays when time’s up.",
+          "image": "https://colorchime.com/og-image.png",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript",
+          "isAccessibleForFree": true,
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Color Chime free?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. It’s free to use, with no ads and nothing to buy." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to download an app?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. It runs in the web browser on your phone, tablet or computer. Open colorchime.com and it’s ready." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I put it on my phone’s home screen?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use your browser’s “Add to Home Screen” option, and it opens full screen like an app." }
+          },
+          {
+            "@type": "Question",
+            "name": "What ages is it for?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It’s made for parents to use with children from about age 2 to 10. Younger kids watch the color; older kids can read the numbers too." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I choose the sound?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Pick a bell, bird, guitar or watch sound for when time is up, or choose silent." }
+          },
+          {
+            "@type": "Question",
+            "name": "Will my screen stay on while the timer runs?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It can. Turn on “Keep the screen on while running” in Settings." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account? What gets saved?",
+            "acceptedAnswer": { "@type": "Answer", "text": "There’s no account and no sign-up. Your settings, favorite times and timer history are saved only in the browser on your device. The site uses analytics to see how the timer is used, such as which buttons are tapped, so confusing parts can be fixed." }
+          }
+        ]
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --text: #16181c;
+        --text-secondary: #5a5f68;
+        --background: #e9ecef;
+        --card: #ffffff;
+        --line: #c4cad1;
+        --accent: #e5484d;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --text: #eef0f2;
+          --text-secondary: #9aa0a8;
+          --background: #141619;
+          --card: #1f2226;
+          --line: #373c43;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        background: var(--background);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
+          max(32px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+      }
+      main,
+      footer {
+        max-width: 680px;
+        margin: 0 auto;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin: 8px 0 8px;
+      }
+      header svg {
+        flex: none;
+        width: 88px;
+        height: 88px;
+      }
+      h1 {
+        font-size: 1.9rem;
+        line-height: 1.2;
+        margin: 0;
+      }
+      h2 {
+        font-size: 1.35rem;
+        line-height: 1.3;
+        margin: 2.2em 0 0.4em;
+      }
+      h3 {
+        font-size: 1.05rem;
+        line-height: 1.35;
+        margin: 1.4em 0 0.2em;
+      }
+      p {
+        margin: 0.5em 0;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 2px;
+      }
+      .lead {
+        font-size: 1.1rem;
+      }
+      .button {
+        display: inline-block;
+        margin: 16px 0 4px;
+        padding: 12px 24px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #ffffff;
+        font-size: 1.2rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .button:focus-visible {
+        outline: 3px solid var(--text);
+        outline-offset: 3px;
+      }
+      .note {
+        background: var(--card);
+        border-radius: 16px;
+        padding: 4px 20px 12px;
+        margin-top: 1em;
+      }
+      .signature {
+        font-style: italic;
+        color: var(--text-secondary);
+      }
+      ol {
+        padding-left: 1.3em;
+      }
+      li {
+        margin: 0.3em 0;
+      }
+      footer {
+        margin-top: 3em;
+        padding-top: 1em;
+        border-top: 1px solid var(--line);
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+      }
+      footer nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+      }
+      @media (max-width: 380px) {
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 12px;
+        }
+        header svg {
+          width: 64px;
+          height: 64px;
+        }
+        h1 {
+          font-size: 1.6rem;
+        }
+      }
+    </style>
+    <script>
+      // Vercel Web Analytics (no cookies) counts visits, on the live site only, so preview links and
+      // local copies never count. Nothing else tracks this page until analytics-privacy is decided.
+      (function () {
+        var live = ['colorchime.com', 'www.colorchime.com', 'colourchime.com', 'www.colourchime.com'];
+        if (live.indexOf(location.hostname) === -1) return;
+        window.va =
+          window.va ||
+          function () {
+            (window.vaq = window.vaq || []).push(arguments);
+          };
+        var s = document.createElement('script');
+        s.defer = true;
+        s.src = '/_vercel/insights/script.js';
+        document.head.appendChild(s);
+      })();
+    </script>
+  </head>
+
+  <body>
+    <main>
+      <header>
+        <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+          <circle cx="60" cy="60" r="56" fill="var(--card)" stroke="var(--line)" stroke-width="2" />
+          <path d="M60 60 L60 10 A50 50 0 1 1 16.7 85 Z" fill="var(--accent)" />
+          <circle cx="60" cy="60" r="5" fill="var(--text)" />
+        </svg>
+        <h1>A visual timer for kids, made by a parent</h1>
+      </header>
+
+      <p class="lead">
+        Color Chime is a free timer you can use with your child. Pick a time, a color and a sound. The color shrinks as
+        time runs out, so your child can see how much is left without reading a clock, and a chime plays when time is
+        up. It works in the browser on the phone you already have: no download, no account, no ads.
+      </p>
+      <a class="button" href="/">Open the timer</a>
+
+      <section class="note" aria-labelledby="why">
+        <h2 id="why">Why I made it</h2>
+        <p>
+          I’m a dad, and I built Color Chime for my toddler and our family. “Five more minutes” doesn’t mean much to a
+          two-year-old. A color that shrinks does.
+        </p>
+        <p>
+          We use it every day. It’s our toothbrushing timer for the full two minutes. In the morning it
+          shows how much time is left to eat breakfast before we put on clothes and head out the door. And when we’re
+          at daycare and he’s playing outside with his friends, it shows how long until we get in the car. He can see
+          the time running out.
+        </p>
+        <p>I wanted it to be simple, calm and pleasant for kids, and quick for a parent to start with one hand.</p>
+        <p class="signature">— Daniel</p>
+      </section>
+
+      <section aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <ol>
+          <li>Set the time, or tap a favorite like 2, 5 or 10 minutes.</li>
+          <li>Pick a color for the dial from 20 colors, or several colors at once for rings.</li>
+          <li>Pick the sound for when time is up: bell, bird, guitar, watch or silent.</li>
+          <li>Press start. The color shrinks as time passes, and the chime plays when it’s gone.</li>
+        </ol>
+        <p>No numbers or reading needed: your child just watches the color.</p>
+      </section>
+
+      <section aria-labelledby="uses">
+        <h2 id="uses">Ways to use it with your child</h2>
+
+        <h3>Brushing teeth for two minutes</h3>
+        <p>
+          The American Dental Association suggests children brush twice a day for at least two minutes
+          (<a href="https://www.mouthhealthy.org/life-stages/babies-and-kids/fun-ways-to-encourage-kids-to-brush">MouthHealthy, from the ADA</a>).
+          Set a 2-minute toothbrushing timer, and your child keeps brushing until the color is gone.
+        </p>
+
+        <h3>Getting out the door in the morning</h3>
+        <p>
+          Show how long breakfast lasts before it’s time to get dressed, or how long until shoes go on. The next step is
+          something your child can see coming.
+        </p>
+
+        <h3>Leaving the playground or daycare</h3>
+        <p>
+          Instead of calling out “five more minutes”, show it. Start the timer on your phone while they play, and when
+          the color runs out, it’s time to get in the car.
+        </p>
+
+        <h3>When screen time ends</h3>
+        <p>Set it next to the tablet or TV so the end of a show or game is clear before it arrives.</p>
+
+        <h3>Tidy-up time</h3>
+        <p>Race the color to get the toys put away before the chime.</p>
+
+        <h3>Bath time and bedtime</h3>
+        <p>Show how much longer the bath lasts, or how many minutes of reading are left before lights out.</p>
+
+        <h3>Taking turns</h3>
+        <p>Give each child the same amount of time with a toy, and let the chime say when it’s the next turn.</p>
+
+        <h3>Waiting for something</h3>
+        <p>Cookies in the oven, a friend arriving, a few minutes of quiet time: waiting is easier when you can see it.</p>
+      </section>
+
+      <section aria-labelledby="also">
+        <h2 id="also">Also handy</h2>
+        <h3>In the classroom</h3>
+        <p>
+          Open it on a projector or smart board for clean-up, centers or quiet reading. The big, clear colors can be
+          read from across the room.
+        </p>
+        <h3>For kids who need to see time</h3>
+        <p>
+          Some children find it hard to picture how long “ten minutes” is. The shrinking color shows it without numbers
+          or reading.
+        </p>
+      </section>
+
+      <section aria-labelledby="faq">
+        <h2 id="faq">Questions parents ask</h2>
+
+        <h3>Is Color Chime free?</h3>
+        <p>Yes. It’s free to use, with no ads and nothing to buy.</p>
+
+        <h3>Do I need to download an app?</h3>
+        <p>No. It runs in the web browser on your phone, tablet or computer. Open colorchime.com and it’s ready.</p>
+
+        <h3>Can I put it on my phone’s home screen?</h3>
+        <p>Yes. Use your browser’s “Add to Home Screen” option, and it opens full screen like an app.</p>
+
+        <h3>What ages is it for?</h3>
+        <p>
+          It’s made for parents to use with children from about age 2 to 10. Younger kids watch the color; older kids
+          can read the numbers too.
+        </p>
+
+        <h3>Can I choose the sound?</h3>
+        <p>Yes. Pick a bell, bird, guitar or watch sound for when time is up, or choose silent.</p>
+
+        <h3>Will my screen stay on while the timer runs?</h3>
+        <p>It can. Turn on “Keep the screen on while running” in Settings.</p>
+
+        <h3>Do I need an account? What gets saved?</h3>
+        <p>
+          There’s no account and no sign-up. Your settings, favorite times and timer history are saved only in the
+          browser on your device. The site uses analytics to see how the timer is used, such as which buttons are
+          tapped, so confusing parts can be fixed.
+        </p>
+      </section>
+
+      <a class="button" href="/">Open the timer</a>
+    </main>
+
+    <footer>
+      <nav aria-label="Color Chime">
+        <a href="/">Open the timer</a>
+        <a href="/releases">What’s new</a>
+      </nav>
+      <p>© 2026 Color Chime</p>
+    </footer>
+  </body>
+</html>
