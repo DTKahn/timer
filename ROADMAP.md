@@ -13,6 +13,7 @@ Each item has a short **slug**. That slug is also the item's branch name and app
 
 ## In progress
 
+- **`about-page`: an About page for search and AI assistants.** A hand-written page at `/about`, written to parents in Daniel's voice, reached from one row in Settings, the sitemap and `llms.txt`. The timer screen doesn't change. Who it's for and what it may claim are in `docs/audience.md`. Spec: `docs/superpowers/specs/2026-11-28-about-page-design.md` (awaiting approval).
 - **`paper-collage`: construction-paper look.** A hand-made, cut-paper style for the timer.
   - Spikes on `paper-a-svg` (SVG paper pieces), `paper-b-skia` (Skia) and `paper-c-images` (pre-drawn images). `paper-collage` is ahead of them.
   - No spec yet.
@@ -95,6 +96,12 @@ Each item has a short **slug**. That slug is also the item's branch name and app
 ## Decision log
 
 Newest first. Add an entry whenever an item's scope or approach changes after it's agreed, or the planning process in `AGENTS.md` changes.
+
+- **2026-11-28: Color Chime is for parents, not for kids** (`about-page`).
+  - We target parents of young children looking for a visual timer to use with their kids. It should feel good to children up to about age 10, but nothing is written to them. Teachers and kids who need to see time are mentioned only by what the timer can do.
+  - No claims we can't back up: no "used by", no health or behavior benefits, no naming ADHD or autism without a linked source Daniel has seen.
+  - Recorded in `docs/audience.md`, which public pages, `llms.txt` and the store listings follow.
+  - Settles the open question in `store-listings`: listed as a tool for parents, not in Apple's Kids Category or Google Play's Families program.
 
 - **2026-11-27: how dependencies are kept current** (`dependency-guardrails`).
   - AGENTS.md gains "Keeping up to date": a dated reminder, due every 30 days, that any session offers when the date has passed. It covers Daniel's Mac tools and `npm run deps:report`. Daniel chose this over a calendar reminder or automatic updates.
