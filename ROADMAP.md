@@ -67,6 +67,14 @@ Each item has a short **slug**. That slug is also the item's branch name and app
 
 ## Ideas
 
+- **About page polish (from the `about-page` review, Nov 28):**
+  - Add `viewport-fit=cover` to `public/about.html`, so its safe-area padding works when opened from the home-screen app (check the header isn't under the notch).
+  - The Settings "About Color Chime" row is a small tap target right above the version line. Give it more padding or `hitSlop`.
+  - On iOS and Android, catch a failed `openBrowserAsync` in `src/components/about-link.tsx`.
+  - On the web, opening About while a timer runs leaves the app, so the chime doesn't play until you come back.
+  - The FAQ test checks only that each structured-data question is on the page, not the reverse.
+  - Wording elsewhere: `analytics-privacy` should note the About page's FAQ is now a second privacy statement; `synced-preferences` should list `public/about.html` with the "no accounts" wording; `public/manifest.webmanifest` still describes the app as "for kids".
+
 - **Dial drawn at size zero:** opening a picker briefly draws a dial with size 0, so `src/components/pie-dial.tsx` (`face = c - 1`) logs "<circle> attribute r: A negative value is not valid" twice in the browser console. Harmless; seen on the live site on Nov 27. Clamp the radius at 0 or skip drawing at size 0.
 - **Crayon Timer:** a crayon-themed look, or a brand for it. Kept separate from the main name so the app isn't tied to one style.
 - **Content pages for search (web):** separate, readable pages that people find through search, while the timer screen stays exactly as it is. Discussed Nov 24 as the step after `seo-basics`.

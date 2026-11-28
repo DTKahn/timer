@@ -5,5 +5,6 @@
   "buildCommand": "npm run check && EXPO_PUBLIC_COMMIT=$VERCEL_GIT_COMMIT_SHA EXPO_PUBLIC_VERCEL_ENV=$VERCEL_ENV npx expo export -p web",
   "outputDirectory": "dist",
   "cleanUrls": true,
+  "trailingSlash": false,
   "rewrites": [{ "source": "/:path*", "destination": "/" }]
 }

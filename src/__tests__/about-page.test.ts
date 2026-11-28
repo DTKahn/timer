@@ -65,11 +65,42 @@ describe('the About page', () => {
     expect(html).toContain('href="/"');
   });
 
-  it('only counts visits on the live site', () => {
-    expect(html).toContain('/_vercel/insights/script.js');
-    for (const host of ['colorchime.com', 'www.colorchime.com', 'colourchime.com', 'www.colourchime.com']) {
-      expect(html).toContain(`'${host}'`);
-    }
+  /** Runs the page's analytics snippet as if loaded at `hostname`; returns the script URLs it adds. */
+  function scriptsAddedOn(hostname: string): string[] {
+    const snippet = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+      .map((m) => m[1])
+      .find((src) => src.includes('/_vercel/insights/script.js'));
+    if (!snippet) throw new Error('no analytics snippet found');
+    const added: string[] = [];
+    const document = {
+      createElement: () => ({}) as { src?: string },
+      head: { appendChild: (el: { src: string }) => added.push(el.src) },
+    };
+    new Function('location', 'document', 'window', snippet)({ hostname }, document, {});
+    return added;
+  }
+
+  it.each(['colorchime.com', 'www.colorchime.com', 'colourchime.com', 'www.colourchime.com'])(
+    'counts visits on the live site (%s)',
+    (host) => {
+      expect(scriptsAddedOn(host)).toEqual(['/_vercel/insights/script.js']);
+    },
+  );
+
+  it.each(['localhost', 'timer-git-about-page-daniel.vercel.app', 'colorchime.com.example.org'])(
+    'doesn’t count visits anywhere else (%s)',
+    (host) => {
+      expect(scriptsAddedOn(host)).toEqual([]);
+    },
+  );
+
+  it('has no PostHog', () => {
     expect(html.toLowerCase()).not.toContain('posthog');
+  });
+
+  it('mentions session recordings where it says what gets saved', () => {
+    const faq = jsonLd.find((d) => d['@type'] === 'FAQPage');
+    const saved = faq.mainEntity.find((q: { name: string }) => q.name.includes('What gets saved'));
+    expect(saved.acceptedAnswer.text).toMatch(/record/i);
   });
 });

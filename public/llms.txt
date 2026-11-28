@@ -28,7 +28,7 @@ It also works on a classroom projector or smart board, and for any child who fin
 
 ## Privacy
 
-Color Chime has no accounts and no ads. Settings, favorites, and history are saved only in the browser on the device being used. The site uses analytics services (Vercel Web Analytics and PostHog) to learn how the timer is used, such as which buttons are tapped, so confusing parts can be fixed.
+Color Chime has no accounts and no ads. Settings, favorites, and history are saved only in the browser on the device being used. The site uses analytics services (Vercel Web Analytics and PostHog) to learn how the timer is used, such as which buttons are tapped, and PostHog records some visits to see where people get stuck, with anything typed hidden. That way confusing parts can be fixed.
 
 ## Links
 
