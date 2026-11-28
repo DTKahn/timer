@@ -5,6 +5,7 @@ import { Platform, Pressable, ScrollView, StyleSheet, Switch, TextInput, View } 
 import { useState } from 'react';
 
 import { SHOW_IN_REPLAYS } from '@/analytics/show-in-replays';
+import { AboutLink } from '@/components/about-link';
 import { ColorModeSwitch, ColorSwatches } from '@/components/color-swatches';
 import { Sheet } from '@/components/sheet';
 import { ThemedText } from '@/components/themed-text';
@@ -88,6 +89,8 @@ export default function SettingsScreen() {
         </Section>
 
         <FavoritesSection />
+
+        <AboutLink />
 
         <Pressable
           onPress={() => router.push('/releases')}
