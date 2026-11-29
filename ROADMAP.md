@@ -13,6 +13,7 @@ Each item has a short **slug**. That slug is also the item's branch name and app
 
 ## In progress
 
+- **`timer-links`: links that open a timer already set.** `colorchime.com/?t=2m` opens the timer set to 2 minutes, ready to start (`?t=1m30s`, `?t=1.5m`, `?t=1h30m15s`). The About page's toothbrushing link uses it. From the "Ready-made timer links" idea, with the link style changed from `?m=10` to `?t=10m` so hours and seconds fit. Spec in `docs/superpowers/specs/`.
 - **`paper-collage`: construction-paper look.** A hand-made, cut-paper style for the timer.
   - Spikes on `paper-a-svg` (SVG paper pieces), `paper-b-skia` (Skia) and `paper-c-images` (pre-drawn images). `paper-collage` is ahead of them.
   - No spec yet.
@@ -89,9 +90,10 @@ Each item has a short **slug**. That slug is also the item's branch name and app
   - Reached from one row in Settings (a real link, so search engines can follow it), the sitemap, and links between the pages. Nothing is added to the timer screen.
   - Needs static rendering (`web.output: "static"`) and per-page titles. The root layout (`src/app/_layout.tsx`) draws nothing until saved settings and fonts load, so content pages must render without waiting for that, or their built HTML is empty.
   - The privacy page from `analytics-privacy` could be the first of these pages.
-- **Ready-made timer links (web):** pages like `/10-minute-timer` that open a timer already set, plus a plain link (such as `?m=10`) to share. The plain link tells search engines it's the same page as the home page.
-  - Build the plain links before the use-case pages: every content page and outside mention works better when it opens a timer already set (SEO review, Nov 28).
+- **Ready-made timer pages (web):** pages like `/10-minute-timer` that open a timer already set. The plain links they'd point to (`/?t=10m`) come first, in `timer-links`.
   - Google's own built-in timer takes most clicks for plain searches like "5 minute timer", so aim pages at "visual" or "for kids" versions.
+  - Links like `/?t=5m` for the About page's other uses (leaving the park, bedtime, waiting).
+- **Count timer-link opens in PostHog:** from `timer-links`. The app clears `?t=` once it's used, and PostHog loads after that, so it won't see which links people open. It would need an event that waits for PostHog to finish loading.
 - **AI app directories:** a small MCP server with a timer widget (an MCP App) on colorchime.com, listed in ChatGPT's app directory, Claude's Connectors Directory and Google's Connected Apps (Gemini and Search). One build covers all three.
   - ChatGPT doesn't allow apps that explicitly target children under 13, so it would be described as a tool for parents and teachers.
   - Needs no sign-in. Does need a privacy page, a support contact, screenshots, and verification on the OpenAI Platform.
