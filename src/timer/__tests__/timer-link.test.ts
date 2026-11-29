@@ -13,6 +13,11 @@ describe('parseTimerLink', () => {
     ['23h59m59s', 86_399_000],
     ['1.4s', 1_000],
     [['2m', '5m'], 120_000],
+    // A bare number is minutes.
+    ['1', 60_000],
+    ['2', 120_000],
+    ['1.5', 90_000],
+    ['1439', 86_340_000],
   ])('reads %j as %d ms', (t, ms) => {
     expect(parseTimerLink(t)).toBe(ms);
   });
@@ -20,7 +25,10 @@ describe('parseTimerLink', () => {
   it.each<[string | string[] | undefined]>([
     [undefined],
     [''],
-    ['2'],
+    ['0'],
+    ['1440'],
+    ['.5'],
+    ['1.'],
     ['0m'],
     ['0.2s'],
     ['24h'],

@@ -12,6 +12,7 @@ A link should be able to open Color Chime with a time already set, so the About 
   - `/?t=2m` is 2 minutes
   - `/?t=1m30s` is a minute and a half (`/?t=1.5m` works too)
   - `/?t=1h30m15s` is 1 hour, 30 minutes and 15 seconds
+  - `/?t=2` is 2 minutes: a number on its own is minutes (changed after approval, see below)
 - **Set it, don't start it.** The link sets the time and the timer waits for Start. The parent taps Start when brushing actually begins. Browsers also tend to block sound on a page nobody has tapped yet, so a timer that started by itself might finish without its chime.
 
 ## Approaches considered
@@ -42,7 +43,8 @@ For building it there is one sensible way: the timer screen reads `t` when it op
 ## How it behaves
 
 - **Reading the time.** One or more of `h`, `m` and `s`, in that order, each after a number. Numbers may have decimals (`1.5m`, `0.5h`). Letters can be upper- or lower-case. The total is rounded to the nearest second.
-- **Times the timer can't use are ignored,** and the timer opens as it does today. That covers zero, anything over 23:59:59 (the timer's limit), a bare number like `?t=2` (unclear whether it means minutes or seconds), and anything else that doesn't match.
+- **A number on its own is minutes:** `?t=1` is 1 minute and `?t=1.5` is a minute and a half.
+- **Times the timer can't use are ignored,** and the timer opens as it does today. That covers zero, anything over 23:59:59 (the timer's limit), and anything else that doesn't match.
 - **A running or paused timer is replaced** by the link's time. Following a link to a 2-minute timer is a clear request. It works like tapping a favorite: the run that's replaced is saved in History as cancelled.
 - **The link is cleared from the address** once it's been used, so the address bar shows `colorchime.com/`. Reloading then can't reset a timer that's running. Search engines already treat `/` as the page's main address (its `canonical` link), so `/?t=2m` doesn't show up as a separate page.
 - **On iOS and Android** the same route handles `timer://?t=2m` deep links with the same code. It won't be tried on a device in this item.
@@ -68,6 +70,10 @@ The timer doesn't look different, so the screenshots stay as they are.
 0.16.0, a feature. Name: "Links that open a timer already set". Changes:
 - "A link like colorchime.com/?t=2m opens the timer set to 2 minutes, ready to start."
 - "The About page’s toothbrushing link now opens a 2-minute timer."
+
+## Changed after approval
+
+- **Nov 28: a bare number is minutes.** The approved design ignored `?t=1`, because it could mean minutes or seconds. Trying the preview, Daniel expected `?t=1` to open a 1-minute timer, and anyone typing a link by hand likely would too, so a number on its own is now minutes.
 
 ## Left to the builder
 
