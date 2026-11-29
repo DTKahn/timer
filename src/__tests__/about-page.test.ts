@@ -39,7 +39,7 @@ describe('the About page', () => {
   });
 
   it('reads without JavaScript', () => {
-    for (const text of ['Why I made it', 'Daniel', 'brush', 'Open the timer']) {
+    for (const text of ['Why I made Color Chime', 'Daniel', 'brush', 'Open the timer']) {
       expect(visible).toContain(text);
     }
     expect(html).not.toContain('id="root"');

@@ -49,7 +49,7 @@ Daniel chose A on Nov 28. When the use-case pages come up, choose between B and 
 
 **Body, in this order**
 1. **Heading and opening:** "A visual timer for kids, made by a parent." Two or three sentences on what it is, then an "Open the timer" button.
-2. **Why I made it:** Daniel's note in the first person: timers online had ads and weren't made for young children; big buttons his son can use; his son picks the color and sound; toothbrushing, breakfast before getting dressed, daycare friends and why multicolor mode exists. Signed "Daniel".
+2. **Why I made Color Chime:** Daniel's note in the first person: timers online had ads and weren't made for young children; big buttons his son can use; his son picks the color and sound; toothbrushing, breakfast before getting dressed, daycare friends and why multicolor mode exists. Signed "Daniel".
 4. **Ways to use it:** a short section for each, headed in the parent's words:
    - Brushing teeth (two minutes)
    - Getting out the door in the morning
@@ -76,7 +76,7 @@ Restyled on Nov 28 at Daniel's request for a cleaner, modern look:
 - **Type:** the app's own typeface, Lato (Regular, Bold, Black), served from `public/fonts/`. This replaces the device fonts planned at first.
 - **Hero:** a large dial drawn like the app's, which runs down once from full to two-thirds as the page loads (no motion for people who ask for reduced motion).
 - **Uses:** each use gets a small dial in its own timer color.
-- **Your note:** "Why I made it" sits on a white band, like the dial's face on the page.
+- **Your note:** "Why I made Color Chime" sits on a white band, like the dial's face on the page.
 - **Ending:** a closing button to open the timer.
 
 **Analytics:** Vercel Web Analytics only (cookieless), so visits to the page are counted. No PostHog on this page until `analytics-privacy` is decided.

@@ -24,7 +24,7 @@ The page can say these things because they are true. They're the core of the sto
 - **Every day:** toothbrushing, and transitions: how much time is left at the park, to eat breakfast before daycare, before heading home.
 - **Multi-color mode:** used when his son's friends are around, so everyone picks a color. It came about after several crying toddlers couldn't all pick the color at daycare pickup.
 
-The text of "Why I made it" is Daniel's own (Nov 28), lightly edited for flow. Change its substance only with him.
+The text of "Why I made Color Chime" is Daniel's own (Nov 28), lightly edited for flow. Change its substance only with him.
 
 Daniel signs as "Daniel", first name only.
 
