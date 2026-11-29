@@ -45,12 +45,11 @@ Daniel chose A on Nov 28. When the use-case pages come up, choose between B and 
 - Title: "About Color Chime – A Visual Timer for Kids, Made by a Parent".
 - Description, in the parent's terms: a free visual timer for parents to use with young kids: toothbrushing, mornings, leaving the playground; no download, no account, no ads.
 - Canonical `https://colorchime.com/about`, Open Graph and Twitter tags reusing `og-image.png`, the same icons, manifest and theme colors as `index.html`.
-- Structured data: an `AboutPage` whose `about` is the `WebApplication` from `index.html` and whose author is a `Person` named Daniel; and a `FAQPage` matching the questions on the page word for word.
+- Structured data: an `AboutPage` whose `about` is the `WebApplication` from `index.html` and whose author is a `Person` named Daniel.
 
 **Body, in this order**
 1. **Heading and opening:** "A visual timer for kids, made by a parent." Two or three sentences on what it is, then an "Open the timer" button.
-2. **Why I made it:** Daniel's note in the first person: toothbrushing, breakfast before getting dressed, the daycare playground before the car. Signed "Daniel".
-3. **How it works:** pick a time, a color and a sound; the color shrinks as time runs out; a chime plays when it's up. No reading or clock needed.
+2. **Why I made it:** Daniel's note in the first person: timers online had ads and weren't made for young children; big buttons his son can use; his son picks the color and sound; toothbrushing, breakfast before getting dressed, daycare friends and why multicolor mode exists. Signed "Daniel".
 4. **Ways to use it:** a short section for each, headed in the parent's words:
    - Brushing teeth (two minutes)
    - Getting out the door in the morning
@@ -59,12 +58,15 @@ Daniel chose A on Nov 28. When the use-case pages come up, choose between B and 
    - Tidy-up
    - Bath time and bedtime
    - Taking turns
+   - With a group of kids (multicolor rings)
    - Waiting for something
 5. **Also handy:** "In the classroom" (a projector or smart board) and "For kids who need to see time" (the color shows time without numbers). Worded as in `docs/audience.md`.
-6. **Questions parents ask:** short answers, each true of the app today: Is it free? Do I need to download anything? Does it work on my phone? Can I put it on my home screen? What ages is it for? Can I choose the sound? Does it keep the screen on? Do I need an account, and what's saved? (Settings and history stay in the browser; the site uses analytics to see how it's used, as `llms.txt` already says.)
+6. **Closing:** "Open the timer", and a short privacy note: no account, settings and history saved only in the browser, analytics, and that some visits are recorded with anything typed hidden.
 7. **Footer:** "Open the timer", "What's new" (`/releases`), and the year.
 
 If a sourced sentence about visual timers and transitions (or naming ADHD or autism) is found, it's shown to Daniel before it goes on the page.
+
+**Changed Nov 28, at Daniel's request:** "How it works" and "Questions parents ask" were removed. Both repeated what the timer and the opening paragraph already show, and neither was likely to bring in searches (Google no longer shows question-and-answer results for most sites). The privacy answer became a short note at the end, and "With a group of kids" was added to the uses.
 
 **Look:** the app's background, text and accent colors, light and dark (following the device), one readable column on phones.
 
@@ -73,8 +75,6 @@ Restyled on Nov 28 at Daniel's request for a cleaner, modern look:
 - **Hero:** a large dial drawn like the app's, which runs down once from full to two-thirds as the page loads (no motion for people who ask for reduced motion).
 - **Uses:** each use gets a small dial in its own timer color.
 - **Your note:** "Why I made it" sits on a white band, like the dial's face on the page.
-- **How it works:** numbered steps, because it really is a sequence.
-- **Questions:** each question beside its answer on wide screens.
 - **Ending:** a closing button to open the timer.
 
 **Analytics:** Vercel Web Analytics only (cookieless), so visits to the page are counted. No PostHog on this page until `analytics-privacy` is decided.
@@ -85,7 +85,7 @@ Restyled on Nov 28 at Daniel's request for a cleaner, modern look:
 - **`public/sitemap.xml`:** add `/about`.
 - **`public/llms.txt`:** the opening line speaks to parents ("a free visual timer parents use with young kids") instead of "made for parents and teachers"; the "Good for" list matches the uses above; a link to the about page under Links.
 - **`public/index.html`:** the meta, Open Graph and structured-data descriptions are reworded for parents. The title stays "Color Chime – Visual Timer for Kids", because that's the phrase parents search for and it describes what the product is.
-- **Tests:** the about page exists, has its title, description and canonical, its structured data parses and its FAQ matches the page, it's in the sitemap and linked from `llms.txt`, and none of the public text uses the phrases in "What we never say" (a list of banned phrases such as "used by", "helps kids with", "ADHD", "autism", "therap").
+- **Tests:** the about page exists, has its title, description and canonical, its structured data parses, it says what gets saved (including recordings), it's in the sitemap and linked from `llms.txt`, and none of the public text uses the phrases in "What we never say" (a list of banned phrases such as "used by", "helps kids with", "ADHD", "autism", "therap").
 - **Release:** a new feature, so 0.15.0. Name: "An About page". Changes: "There's a new About page that explains what Color Chime is and how families use it." and "Settings has a link to it."
 
 ## Left to the builder

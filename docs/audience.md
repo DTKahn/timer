@@ -16,13 +16,15 @@ Why this matters beyond wording:
 - **AI app directories.** ChatGPT doesn't allow apps that explicitly target children under 13. A parents' tool can be listed.
 - **App stores.** Color Chime will be listed as a tool for parents, not in Apple's Kids Category or Google Play's Families program.
 
-## How Daniel uses it
+## Why Daniel made it, and how his family uses it
 
 The page can say these things because they are true. They're the core of the story, told in Daniel's voice:
 
+- **Why:** the timers he found online had ads on them and didn't feel made for young children. He wanted something he could just open, with a simple screen and big buttons his son could use himself.
+- **His son picks** the color and the sound himself.
 - **Toothbrushing:** a two-minute timer for brushing teeth.
 - **Mornings:** showing his toddler how much time is left to eat breakfast before getting dressed to leave.
-- **Leaving daycare:** playing outside with friends, and seeing how long until it's time to get in the car.
+- **Daycare:** used with his son's friends, playing outside before it's time to get in the car. Multicolor mode was added so every child could pick their own color.
 
 Daniel signs as "Daniel", first name only.
 

@@ -1,6 +1,6 @@
 # Color Chime
 
-> Color Chime is a free, colorful visual timer that parents use with their young kids. You pick a time, a color, and a sound. A colored dial shrinks as time runs out, so children who can't read a clock yet can see how much time is left, and a chime plays when time is up. It was made by a dad for his toddler.
+> Color Chime is a free, colorful visual timer that parents use with their young kids. You pick a time, a color, and a sound. A colored dial shrinks as time runs out, so children who can't read a clock yet can see how much time is left, and a chime plays when time is up. It was made by a dad for his toddler, who wanted a timer with no ads, a simple screen, and big buttons a young child can use.
 
 It runs in any web browser at https://colorchime.com, on phones, tablets, computers, and classroom screens. There's nothing to install, no account, and no ads. On a phone or tablet it can be added to the home screen and opened like an app.
 
@@ -23,6 +23,7 @@ Everyday moments with young children (about ages 2 to 10), especially transition
 - Leaving the playground or daycare: how long until it's time to get in the car.
 - When screen time ends, tidy-up, bath time, and bedtime.
 - Taking turns with a toy, and waiting for something, like cookies in the oven.
+- A group of kids: pick several colors and the dial splits into rings, so each child has their own color.
 
 It also works on a classroom projector or smart board, and for any child who finds it easier to see time pass than to read numbers.
 

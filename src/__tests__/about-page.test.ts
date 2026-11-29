@@ -48,17 +48,19 @@ describe('the About page', () => {
       about: { '@type': 'WebApplication', name: 'Color Chime' },
       author: { '@type': 'Person', name: 'Daniel' },
     });
-    expect(jsonLd.some((d) => d['@type'] === 'FAQPage')).toBe(true);
   });
 
-  it('answers the same questions it shows', () => {
-    const faq = jsonLd.find((d) => d['@type'] === 'FAQPage');
-    const headings = [...body.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => plain(m[1]));
-    expect(faq.mainEntity.length).toBeGreaterThanOrEqual(6);
-    for (const q of faq.mainEntity) {
-      expect(headings).toContain(q.name);
-      expect(visible).toContain(q.acceptedAnswer.text);
+  it('tells why Daniel made it, in his own words', () => {
+    for (const text of ['had ads', 'big buttons', 'picks the color and the sound himself', 'daycare', 'own color']) {
+      expect(visible).toContain(text);
     }
+  });
+
+  it('leaves out sections that only repeat what the timer shows', () => {
+    // Daniel asked on Nov 28 to keep only content that helps people find the page.
+    expect(visible).not.toContain('How it works');
+    expect(visible).not.toContain('Questions parents ask');
+    expect(jsonLd.some((d) => d['@type'] === 'FAQPage')).toBe(false);
   });
 
   it('points at files that exist', () => {
@@ -106,9 +108,8 @@ describe('the About page', () => {
     expect(html.toLowerCase()).not.toContain('posthog');
   });
 
-  it('mentions session recordings where it says what gets saved', () => {
-    const faq = jsonLd.find((d) => d['@type'] === 'FAQPage');
-    const saved = faq.mainEntity.find((q: { name: string }) => q.name.includes('What gets saved'));
-    expect(saved.acceptedAnswer.text).toMatch(/record/i);
+  it('says what gets saved, including that some visits are recorded', () => {
+    expect(visible).toContain('No account');
+    expect(visible).toContain('records some visits');
   });
 });
