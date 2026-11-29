@@ -68,7 +68,7 @@ Each item has a short **slug**. That slug is also the item's branch name and app
 ## Ideas
 
 - **About page polish (from the `about-page` review, Nov 28):**
-  - Add `viewport-fit=cover` to `public/about.html`, so its safe-area padding works when opened from the home-screen app (check the header isn't under the notch).
+  - Check on an iPhone home-screen install that the About page's header clears the notch (`viewport-fit=cover` is on; the page pads by the safe-area insets).
   - The Settings "About Color Chime" row is a small tap target right above the version line. Give it more padding or `hitSlop`.
   - On iOS and Android, catch a failed `openBrowserAsync` in `src/components/about-link.tsx`.
   - On the web, opening About while a timer runs leaves the app, so the chime doesn't play until you come back.

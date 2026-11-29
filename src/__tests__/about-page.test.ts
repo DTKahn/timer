@@ -61,6 +61,14 @@ describe('the About page', () => {
     }
   });
 
+  it('points at files that exist', () => {
+    const local = [...html.matchAll(/(?:href|src)="(\/[^"#]+\.[a-z0-9]+)"|url\('(\/[^']+)'\)/g)].map((m) => m[1] ?? m[2]);
+    expect(local).toContain('/fonts/Lato_900Black.ttf');
+    for (const path of local) {
+      expect(() => readFileSync(`public${path}`, 'utf8')).not.toThrow();
+    }
+  });
+
   it('links to the timer', () => {
     expect(html).toContain('href="/"');
   });

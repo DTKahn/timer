@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <!--
       A plain page, not part of the app: it reads in full without JavaScript, so search engines and
       AI assistants see all of it. Vercel serves it at /about. Who it's written for, and what it may
@@ -17,6 +17,8 @@
     <link rel="icon" type="image/png" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preload" href="/fonts/Lato_900Black.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/fonts/Lato_400Regular.ttf" as="font" type="font/ttf" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Color Chime" />
     <meta property="og:url" content="https://colorchime.com/about" />
@@ -93,139 +95,381 @@
       }
     </script>
     <style>
+      /* Lato is the app's typeface; these are the same files the app ships. */
+      @font-face {
+        font-family: 'Lato';
+        font-weight: 400;
+        font-display: swap;
+        src: url('/fonts/Lato_400Regular.ttf') format('truetype');
+      }
+      @font-face {
+        font-family: 'Lato';
+        font-weight: 700;
+        font-display: swap;
+        src: url('/fonts/Lato_700Bold.ttf') format('truetype');
+      }
+      @font-face {
+        font-family: 'Lato';
+        font-weight: 900;
+        font-display: swap;
+        src: url('/fonts/Lato_900Black.ttf') format('truetype');
+      }
+
+      /* The app's palette (src/constants/theme.ts). The timer colors are the only color. */
       :root {
         color-scheme: light dark;
         --text: #16181c;
         --text-secondary: #5a5f68;
-        --background: #e9ecef;
-        --card: #ffffff;
+        --page: #e9ecef;
+        --face: #ffffff;
         --line: #c4cad1;
-        --accent: #e5484d;
+        --tick: #16181c;
+        --red: #e5484d;
+        --measure: 36rem;
+        --gutter: clamp(20px, 5vw, 48px);
       }
       @media (prefers-color-scheme: dark) {
         :root {
           --text: #eef0f2;
           --text-secondary: #9aa0a8;
-          --background: #141619;
-          --card: #1f2226;
+          --page: #141619;
+          --face: #1f2226;
           --line: #373c43;
+          --tick: #eef0f2;
         }
       }
+
       * {
         box-sizing: border-box;
       }
       html {
-        background: var(--background);
+        background: var(--page);
         color: var(--text);
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        font-size: 17px;
-        line-height: 1.55;
+        font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        font-size: 18px;
+        line-height: 1.6;
         -webkit-text-size-adjust: 100%;
+        text-rendering: optimizeLegibility;
       }
       body {
         margin: 0;
-        padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
-          max(32px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
       }
-      main,
-      footer {
-        max-width: 680px;
-        margin: 0 auto;
-      }
-      header {
-        display: flex;
-        align-items: center;
-        gap: 20px;
-        margin: 8px 0 8px;
-      }
-      header svg {
-        flex: none;
-        width: 88px;
-        height: 88px;
-      }
-      h1 {
-        font-size: 1.9rem;
-        line-height: 1.2;
+      h1,
+      h2,
+      h3,
+      p,
+      ol {
         margin: 0;
-      }
-      h2 {
-        font-size: 1.35rem;
-        line-height: 1.3;
-        margin: 2.2em 0 0.4em;
-      }
-      h3 {
-        font-size: 1.05rem;
-        line-height: 1.35;
-        margin: 1.4em 0 0.2em;
-      }
-      p {
-        margin: 0.5em 0;
       }
       a {
         color: inherit;
-        text-underline-offset: 2px;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+      }
+      a:focus-visible {
+        outline: 3px solid var(--text);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding-left: max(var(--gutter), env(safe-area-inset-left));
+        padding-right: max(var(--gutter), env(safe-area-inset-right));
+      }
+
+      /* Dials, drawn like the app's: a face, a faint ghost of the full wedge, the wedge, and 60 ticks. */
+      .dial {
+        display: block;
+      }
+      .dial .face {
+        fill: var(--face);
+      }
+      .dial .ghost {
+        opacity: 0.12;
+      }
+      .ticks .minor {
+        stroke: var(--tick);
+        stroke-opacity: 0.25;
+      }
+      .ticks .major {
+        stroke: var(--tick);
+        stroke-opacity: 0.7;
+      }
+
+      /* Top bar */
+      .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-top: max(18px, env(safe-area-inset-top));
+        padding-bottom: 18px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 900;
+        font-size: 1.05rem;
+        letter-spacing: -0.01em;
+        text-decoration: none;
+      }
+      .brand .dial {
+        width: 30px;
+        height: 30px;
+      }
+      .bar-link {
+        font-weight: 700;
+        font-size: 0.95rem;
+      }
+
+      /* Hero: the dial is the one bold thing on the page. */
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        align-items: center;
+        gap: clamp(32px, 6vw, 80px);
+        padding-top: clamp(24px, 6vw, 72px);
+        padding-bottom: clamp(56px, 9vw, 112px);
+      }
+      .hero h1 {
+        font-weight: 900;
+        font-size: clamp(2.5rem, 6.2vw, 4.4rem);
+        line-height: 1.02;
+        letter-spacing: -0.035em;
+        max-width: 11ch;
       }
       .lead {
-        font-size: 1.1rem;
+        margin-top: 24px;
+        font-size: 1.15rem;
+        line-height: 1.6;
+        color: var(--text-secondary);
+        max-width: 30rem;
+      }
+      .hero .dial {
+        width: 100%;
+        max-width: 420px;
+        height: auto;
+        justify-self: center;
       }
       .button {
         display: inline-block;
-        margin: 16px 0 4px;
-        padding: 12px 24px;
+        margin-top: 32px;
+        padding: 15px 30px;
         border-radius: 999px;
-        background: var(--accent);
+        background: var(--red);
         color: #ffffff;
-        font-size: 1.2rem;
-        font-weight: 700;
+        font-size: 1.1rem;
+        font-weight: 900;
+        letter-spacing: 0.005em;
         text-decoration: none;
+        transition: transform 120ms ease;
+      }
+      .button:active {
+        transform: scale(0.97);
       }
       .button:focus-visible {
-        outline: 3px solid var(--text);
-        outline-offset: 3px;
+        border-radius: 999px;
       }
-      .note {
-        background: var(--card);
-        border-radius: 16px;
-        padding: 4px 20px 12px;
+
+      /* Sections */
+      section {
+        padding-top: clamp(56px, 8vw, 96px);
+        padding-bottom: clamp(56px, 8vw, 96px);
+      }
+      h2 {
+        font-weight: 900;
+        font-size: clamp(1.75rem, 3.6vw, 2.4rem);
+        line-height: 1.1;
+        letter-spacing: -0.025em;
+        margin-bottom: 32px;
+      }
+      h3 {
+        font-weight: 700;
+        font-size: 1.05rem;
+        line-height: 1.35;
+        margin-bottom: 6px;
+      }
+      section p + p {
         margin-top: 1em;
       }
+
+      /* Daniel's note sits on the dial's face color, like the timer on its page. */
+      .note {
+        background: var(--face);
+      }
+      .note .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+        gap: clamp(24px, 5vw, 72px);
+      }
       .note h2 {
-        margin-top: 0.8em;
+        margin-bottom: 0;
+      }
+      .note-body {
+        max-width: var(--measure);
+        font-size: 1.2rem;
+        line-height: 1.65;
       }
       .signature {
-        font-style: italic;
+        margin-top: 1.4em;
+        font-weight: 700;
+      }
+
+      /* How it works really is a sequence, so the steps are numbered. */
+      .steps {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 32px;
+        counter-reset: step;
+      }
+      .steps li {
+        counter-increment: step;
+        border-top: 2px solid var(--text);
+        padding-top: 16px;
+      }
+      .steps li::before {
+        content: counter(step);
+        display: block;
+        font-weight: 900;
+        font-size: 1.6rem;
+        line-height: 1;
+        margin-bottom: 12px;
+      }
+      .aside {
+        margin-top: 32px;
         color: var(--text-secondary);
       }
-      ol {
-        padding-left: 1.3em;
+
+      /* Ways to use it: each moment gets its own timer color. */
+      .uses {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px 56px;
       }
-      li {
-        margin: 0.3em 0;
+      .use {
+        display: grid;
+        grid-template-columns: 56px minmax(0, 1fr);
+        gap: 20px;
+        align-items: start;
       }
+      .use .dial {
+        width: 56px;
+        height: 56px;
+      }
+      .use p {
+        color: var(--text-secondary);
+      }
+      .source {
+        font-size: 0.9rem;
+      }
+
+      .also {
+        border-top: 1px solid var(--line);
+      }
+
+      /* Questions: question on the left, answer on the right. */
+      .faq {
+        border-top: 1px solid var(--line);
+      }
+      .qa {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+        gap: 8px 48px;
+        padding: 22px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .qa h3 {
+        margin: 0;
+      }
+      .qa p {
+        color: var(--text-secondary);
+        max-width: var(--measure);
+      }
+
+      /* Closing */
+      .closing {
+        text-align: center;
+      }
+      .closing .dial {
+        width: 96px;
+        height: 96px;
+        margin: 0 auto 24px;
+      }
+      .closing h2 {
+        margin-bottom: 0;
+      }
+      .closing .button {
+        margin-top: 28px;
+      }
+
       footer {
-        margin-top: 3em;
-        padding-top: 1em;
         border-top: 1px solid var(--line);
         color: var(--text-secondary);
-        font-size: 0.95rem;
+        font-size: 0.9rem;
+      }
+      footer .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px 24px;
+        padding-top: 24px;
+        padding-bottom: max(32px, env(safe-area-inset-bottom));
       }
       footer nav {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px 20px;
+        gap: 8px 24px;
       }
-      @media (max-width: 380px) {
-        header {
-          flex-direction: column;
-          align-items: flex-start;
-          gap: 12px;
+
+      @media (max-width: 860px) {
+        .steps {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
-        header svg {
-          width: 64px;
-          height: 64px;
+        .uses {
+          grid-template-columns: minmax(0, 1fr);
         }
-        h1 {
-          font-size: 1.6rem;
+        .note .wrap {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (max-width: 720px) {
+        .hero {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .hero {
+          gap: 24px;
+        }
+        .hero .dial {
+          order: -1;
+          max-width: 152px;
+          justify-self: start;
+        }
+        .qa {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (max-width: 420px) {
+        .steps {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 24px;
+        }
+        .use {
+          grid-template-columns: 44px minmax(0, 1fr);
+          gap: 16px;
+        }
+        .use .dial {
+          width: 44px;
+          height: 44px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .button {
+          transition: none;
         }
       }
     </style>
@@ -249,144 +493,227 @@
   </head>
 
   <body>
-    <main>
-      <header>
-        <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-          <circle cx="60" cy="60" r="56" fill="var(--card)" stroke="var(--line)" stroke-width="2" />
-          <path d="M60 60 L60 10 A50 50 0 1 1 16.7 85 Z" fill="var(--accent)" />
-          <circle cx="60" cy="60" r="5" fill="var(--text)" />
-        </svg>
-        <h1>A visual timer for kids, made by a parent</h1>
-      </header>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <symbol id="ticks" viewBox="0 0 100 100">
+        <g class="ticks" transform="rotate(-90 50 50)" fill="none">
+          <circle class="minor" cx="50" cy="50" r="45" stroke-width="3" stroke-dasharray="0.45 4.26239" stroke-dashoffset="0.225" />
+          <circle class="major" cx="50" cy="50" r="44.25" stroke-width="4.5" stroke-dasharray="0.9 22.26925" stroke-dashoffset="0.45" />
+        </g>
+      </symbol>
+    </svg>
 
-      <p class="lead">
-        Color Chime is a free timer you can use with your child. Pick a time, a color and a sound. The color shrinks as
-        time runs out, so your child can see how much is left without reading a clock, and a chime plays when time is
-        up. It works in the browser on the phone you already have: no download, no account, no ads.
-      </p>
-      <a class="button" href="/">Open the timer</a>
+    <header class="wrap bar">
+      <a class="brand" href="/"><svg class="dial" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="face" cx="50" cy="50" r="49" /><circle class="ghost" cx="50" cy="50" r="40" fill="#E5484D" /><path d="M 50 50 L 83.77 71.43 A 40 40 0 1 1 50 10 Z" fill="#E5484D" /></svg>Color Chime</a>
+      <a class="bar-link" href="/">Open the timer</a>
+    </header>
+
+    <main>
+      <div class="wrap hero">
+        <div>
+          <h1>A visual timer for kids, made by a parent</h1>
+          <p class="lead">
+            Color Chime is a free timer you can use with your child. Pick a time, a color and a sound. The color
+            shrinks as time runs out, so your child can see how much is left without reading a clock, and a chime
+            plays when time is up. It works in the browser on the phone you already have: no download, no account,
+            no ads.
+          </p>
+          <a class="button" href="/">Open the timer</a>
+        </div>
+        <svg class="dial" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="face" cx="50" cy="50" r="49" /><circle class="ghost" cx="50" cy="50" r="40" fill="#E5484D" /><path id="hero-wedge" d="M 50 50 L 83.77 71.43 A 40 40 0 1 1 50 10 Z" fill="#E5484D" /><use href="#ticks" /></svg>
+      </div>
 
       <section class="note" aria-labelledby="why">
-        <h2 id="why">Why I made it</h2>
-        <p>
-          I’m a dad, and I built Color Chime for my toddler and our family. “Five more minutes” doesn’t mean much to a
-          two-year-old. A color that shrinks does.
-        </p>
-        <p>
-          We use it every day. It’s our toothbrushing timer for the full two minutes. In the morning it
-          shows how much time is left to eat breakfast before we put on clothes and head out the door. And when we’re
-          at daycare and he’s playing outside with his friends, it shows how long until we get in the car. He can see
-          the time running out.
-        </p>
-        <p>I wanted it to be simple, calm and pleasant for kids, and quick for a parent to start with one hand.</p>
-        <p class="signature">— Daniel</p>
+        <div class="wrap">
+          <h2 id="why">Why I made it</h2>
+          <div class="note-body">
+            <p>
+              I’m a dad, and I built Color Chime for my toddler and our family. “Five more minutes” doesn’t mean much
+              to a two-year-old. A color that shrinks does.
+            </p>
+            <p>
+              We use it every day. It’s our toothbrushing timer for the full two minutes. In the morning it shows how
+              much time is left to eat breakfast before we put on clothes and head out the door. And when we’re at
+              daycare and he’s playing outside with his friends, it shows how long until we get in the car. He can
+              see the time running out.
+            </p>
+            <p>I wanted it to be simple, calm and pleasant for kids, and quick for a parent to start with one hand.</p>
+            <p class="signature">Daniel</p>
+          </div>
+        </div>
       </section>
 
-      <section aria-labelledby="how">
+      <section class="wrap" aria-labelledby="how">
         <h2 id="how">How it works</h2>
-        <ol>
+        <ol class="steps">
           <li>Set the time, or tap a favorite like 2, 5 or 10 minutes.</li>
           <li>Pick a color for the dial from 20 colors, or several colors at once for rings.</li>
           <li>Pick the sound for when time is up: bell, bird, guitar, watch or silent.</li>
           <li>Press start. The color shrinks as time passes, and the chime plays when it’s gone.</li>
         </ol>
-        <p>No numbers or reading needed: your child just watches the color.</p>
+        <p class="aside">No numbers or reading needed: your child just watches the color.</p>
       </section>
 
-      <section aria-labelledby="uses">
+      <section class="wrap" aria-labelledby="uses">
         <h2 id="uses">Ways to use it with your child</h2>
-
-        <h3>Brushing teeth for two minutes</h3>
-        <p>
-          The American Dental Association suggests children brush twice a day for at least two minutes
-          (<a href="https://www.mouthhealthy.org/life-stages/babies-and-kids/fun-ways-to-encourage-kids-to-brush">MouthHealthy, from the ADA</a>).
-          Set a 2-minute toothbrushing timer, and your child keeps brushing until the color is gone.
-        </p>
-
-        <h3>Getting out the door in the morning</h3>
-        <p>
-          Show how long breakfast lasts before it’s time to get dressed, or how long until shoes go on. The next step is
-          something your child can see coming.
-        </p>
-
-        <h3>Leaving the playground or daycare</h3>
-        <p>
-          Instead of calling out “five more minutes”, show it. Start the timer on your phone while they play, and when
-          the color runs out, it’s time to get in the car.
-        </p>
-
-        <h3>When screen time ends</h3>
-        <p>Set it next to the tablet or TV so the end of a show or game is clear before it arrives.</p>
-
-        <h3>Tidy-up time</h3>
-        <p>Race the color to get the toys put away before the chime.</p>
-
-        <h3>Bath time and bedtime</h3>
-        <p>Show how much longer the bath lasts, or how many minutes of reading are left before lights out.</p>
-
-        <h3>Taking turns</h3>
-        <p>Give each child the same amount of time with a toy, and let the chime say when it’s the next turn.</p>
-
-        <h3>Waiting for something</h3>
-        <p>Cookies in the oven, a friend arriving, a few minutes of quiet time: your child can see how long is left.</p>
+        <div class="uses">
+          <div class="use">
+            <svg class="dial" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="face" cx="50" cy="50" r="49" /><circle class="ghost" cx="50" cy="50" r="40" fill="#0090FF" /><path d="M 50 50 L 90.00 50.00 A 40 40 0 1 1 50 10 Z" fill="#0090FF" /></svg>
+            <div>
+              <h3>Brushing teeth for two minutes</h3>
+              <p>The American Dental Association suggests children brush twice a day for at least two minutes. Set a 2-minute toothbrushing timer, and your child keeps brushing until the color is gone. <a class="source" href="https://www.mouthhealthy.org/life-stages/babies-and-kids/fun-ways-to-encourage-kids-to-brush">Source: MouthHealthy, from the ADA</a></p>
+            </div>
+          </div>
+          <div class="use">
+            <svg class="dial" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="face" cx="50" cy="50" r="49" /><circle class="ghost" cx="50" cy="50" r="40" fill="#FFB224" /><path d="M 50 50 L 50.00 90.00 A 40 40 0 0 1 50 10 Z" fill="#FFB224" /></svg>
+            <div>
+              <h3>Getting out the door in the morning</h3>
+              <p>Show how long breakfast lasts before it’s time to get dressed, or how long until shoes go on. The next step is something your child can see coming.</p>
+            </div>
+          </div>
+          <div class="use">
+            <svg class="dial" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="face" cx="50" cy="50" r="49" /><circle class="ghost" cx="50" cy="50" r="40" fill="#30A46C" /><path d="M 50 50 L 17.64 73.51 A 40 40 0 0 1 50 10 Z" fill="#30A46C" /></svg>
+            <div>
+              <h3>Leaving the playground or daycare</h3>
+              <p>Instead of calling out “five more minutes”, show it. Start the timer on your phone while they play, and when the color runs out, it’s time to get in the car.</p>
+            </div>
+          </div>
+          <div class="use">
+            <svg class="dial" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="face" cx="50" cy="50" r="49" /><circle class="ghost" cx="50" cy="50" r="40" fill="#6E56CF" /><path d="M 50 50 L 73.51 82.36 A 40 40 0 1 1 50 10 Z" fill="#6E56CF" /></svg>
+            <div>
+              <h3>When screen time ends</h3>
+              <p>Set it next to the tablet or TV so the end of a show or game is clear before it arrives.</p>
+            </div>
+          </div>
+          <div class="use">
+            <svg class="dial" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="face" cx="50" cy="50" r="49" /><circle class="ghost" cx="50" cy="50" r="40" fill="#F76B15" /><path d="M 50 50 L 37.64 88.04 A 40 40 0 0 1 50 10 Z" fill="#F76B15" /></svg>
+            <div>
+              <h3>Tidy-up time</h3>
+              <p>Race the color to get the toys put away before the chime.</p>
+            </div>
+          </div>
+          <div class="use">
+            <svg class="dial" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="face" cx="50" cy="50" r="49" /><circle class="ghost" cx="50" cy="50" r="40" fill="#3E63DD" /><path d="M 50 50 L 88.04 37.64 A 40 40 0 1 1 50 10 Z" fill="#3E63DD" /></svg>
+            <div>
+              <h3>Bath time and bedtime</h3>
+              <p>Show how much longer the bath lasts, or how many minutes of reading are left before lights out.</p>
+            </div>
+          </div>
+          <div class="use">
+            <svg class="dial" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="face" cx="50" cy="50" r="49" /><circle class="ghost" cx="50" cy="50" r="40" fill="#D6409F" /><path d="M 50 50 L 11.96 62.36 A 40 40 0 0 1 50 10 Z" fill="#D6409F" /></svg>
+            <div>
+              <h3>Taking turns</h3>
+              <p>Give each child the same amount of time with a toy, and let the chime say when it’s the next turn.</p>
+            </div>
+          </div>
+          <div class="use">
+            <svg class="dial" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="face" cx="50" cy="50" r="49" /><circle class="ghost" cx="50" cy="50" r="40" fill="#12A594" /><path d="M 50 50 L 62.36 88.04 A 40 40 0 1 1 50 10 Z" fill="#12A594" /></svg>
+            <div>
+              <h3>Waiting for something</h3>
+              <p>Cookies in the oven, a friend arriving, a few minutes of quiet time: your child can see how long is left.</p>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section aria-labelledby="also">
+      <section class="wrap also" aria-labelledby="also">
         <h2 id="also">Also handy</h2>
-        <h3>In the classroom</h3>
-        <p>
-          Open it on a projector or smart board for clean-up, centers or quiet reading. The big, clear colors can be
-          read from across the room.
-        </p>
-        <h3>For kids who need to see time</h3>
-        <p>
-          Some children find it hard to picture how long “ten minutes” is. The shrinking color shows it without numbers
-          or reading.
-        </p>
+        <div class="uses">
+          <div class="use">
+            <svg class="dial" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="face" cx="50" cy="50" r="49" /><circle class="ghost" cx="50" cy="50" r="40" fill="#46A758" /><path d="M 50 50 L 26.49 82.36 A 40 40 0 0 1 50 10 Z" fill="#46A758" /></svg>
+            <div>
+              <h3>In the classroom</h3>
+              <p>Open it on a projector or smart board for clean-up, centers or quiet reading. The big, clear colors can be read from across the room.</p>
+            </div>
+          </div>
+          <div class="use">
+            <svg class="dial" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="face" cx="50" cy="50" r="49" /><circle class="ghost" cx="50" cy="50" r="40" fill="#AD7F58" /><path d="M 50 50 L 88.04 62.36 A 40 40 0 1 1 50 10 Z" fill="#AD7F58" /></svg>
+            <div>
+              <h3>For kids who need to see time</h3>
+              <p>Some children find it hard to picture how long “ten minutes” is. The shrinking color shows it without numbers or reading.</p>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section aria-labelledby="faq">
+      <section class="wrap" aria-labelledby="faq">
         <h2 id="faq">Questions parents ask</h2>
-
-        <h3>Is Color Chime free?</h3>
-        <p>Yes. It’s free to use, with no ads and nothing to buy.</p>
-
-        <h3>Do I need to download an app?</h3>
-        <p>No. It runs in the web browser on your phone, tablet or computer. Open colorchime.com and it’s ready.</p>
-
-        <h3>Can I put it on my phone’s home screen?</h3>
-        <p>Yes. Use your browser’s “Add to Home Screen” option, and it opens full screen like an app.</p>
-
-        <h3>What ages is it for?</h3>
-        <p>
-          It’s made for parents to use with children from about age 2 to 10. Younger kids watch the color; older kids
-          can read the numbers too.
-        </p>
-
-        <h3>Can I choose the sound?</h3>
-        <p>Yes. Pick a bell, bird, guitar or watch sound for when time is up, or choose silent.</p>
-
-        <h3>Will my screen stay on while the timer runs?</h3>
-        <p>It can. Turn on “Keep the screen on while running” in Settings.</p>
-
-        <h3>Do I need an account? What gets saved?</h3>
-        <p>
-          There’s no account and no sign-up. Your settings, favorite times and timer history are saved only in the
-          browser on your device. The site uses analytics to see how the timer is used, such as which buttons are
-          tapped, and records some visits to see where people get stuck, with anything typed hidden. That way
-          confusing parts can be fixed.
-        </p>
+        <div class="faq">
+          <div class="qa">
+            <h3>Is Color Chime free?</h3>
+            <p>Yes. It’s free to use, with no ads and nothing to buy.</p>
+          </div>
+          <div class="qa">
+            <h3>Do I need to download an app?</h3>
+            <p>No. It runs in the web browser on your phone, tablet or computer. Open colorchime.com and it’s ready.</p>
+          </div>
+          <div class="qa">
+            <h3>Can I put it on my phone’s home screen?</h3>
+            <p>Yes. Use your browser’s “Add to Home Screen” option, and it opens full screen like an app.</p>
+          </div>
+          <div class="qa">
+            <h3>What ages is it for?</h3>
+            <p>It’s made for parents to use with children from about age 2 to 10. Younger kids watch the color; older kids can read the numbers too.</p>
+          </div>
+          <div class="qa">
+            <h3>Can I choose the sound?</h3>
+            <p>Yes. Pick a bell, bird, guitar or watch sound for when time is up, or choose silent.</p>
+          </div>
+          <div class="qa">
+            <h3>Will my screen stay on while the timer runs?</h3>
+            <p>It can. Turn on “Keep the screen on while running” in Settings.</p>
+          </div>
+          <div class="qa">
+            <h3>Do I need an account? What gets saved?</h3>
+            <p>There’s no account and no sign-up. Your settings, favorite times and timer history are saved only in the browser on your device. The site uses analytics to see how the timer is used, such as which buttons are tapped, and records some visits to see where people get stuck, with anything typed hidden. That way confusing parts can be fixed.</p>
+          </div>
+        </div>
       </section>
 
-      <a class="button" href="/">Open the timer</a>
+      <section class="wrap closing" aria-labelledby="try">
+        <svg class="dial" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="face" cx="50" cy="50" r="49" /><circle class="ghost" cx="50" cy="50" r="40" fill="#E5484D" /><path d="M 50 50 L 83.77 71.43 A 40 40 0 1 1 50 10 Z" fill="#E5484D" /><use href="#ticks" /></svg>
+        <h2 id="try">Free, on the phone you already have</h2>
+        <a class="button" href="/">Open the timer</a>
+      </section>
     </main>
 
     <footer>
-      <nav aria-label="Color Chime">
-        <a href="/">Open the timer</a>
-        <a href="/releases">What’s new</a>
-      </nav>
-      <p>© 2026 Color Chime</p>
+      <div class="wrap">
+        <nav aria-label="Color Chime">
+          <a href="/">Open the timer</a>
+          <a href="/releases">What’s new</a>
+        </nav>
+        <p>© 2026 Color Chime</p>
+      </div>
     </footer>
+
+    <script>
+      // One moment of motion: the big dial runs down from full to where it rests, like a timer starting.
+      (function () {
+        var wedge = document.getElementById('hero-wedge');
+        if (!wedge || !window.requestAnimationFrame) return;
+        if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var rest = 0.66;
+        var duration = 1600;
+        function path(f) {
+          if (f >= 0.9999) return 'M 50 10 A 40 40 0 1 1 50 90 A 40 40 0 1 1 50 10 Z';
+          var a = (1 - f) * 2 * Math.PI;
+          var x = (50 + 40 * Math.sin(a)).toFixed(2);
+          var y = (50 - 40 * Math.cos(a)).toFixed(2);
+          return 'M 50 50 L ' + x + ' ' + y + ' A 40 40 0 ' + (f > 0.5 ? 1 : 0) + ' 1 50 10 Z';
+        }
+        var start = null;
+        function frame(now) {
+          if (start === null) start = now;
+          var t = Math.min(1, (now - start) / duration);
+          var eased = 1 - Math.pow(1 - t, 3);
+          wedge.setAttribute('d', path(1 - (1 - rest) * eased));
+          if (t < 1) requestAnimationFrame(frame);
+        }
+        wedge.setAttribute('d', path(1));
+        setTimeout(function () {
+          requestAnimationFrame(frame);
+        }, 250);
+      })();
+    </script>
   </body>
 </html>

@@ -66,7 +66,16 @@ Daniel chose A on Nov 28. When the use-case pages come up, choose between B and 
 
 If a sourced sentence about visual timers and transitions (or naming ADHD or autism) is found, it's shown to Daniel before it goes on the page.
 
-**Look:** the app's background, text and accent colors, light and dark (following the device), one readable column on phones, a small drawn dial near the heading. System fonts, so the page loads instantly.
+**Look:** the app's background, text and accent colors, light and dark (following the device), one readable column on phones.
+
+Restyled on Nov 28 at Daniel's request for a cleaner, modern look:
+- **Type:** the app's own typeface, Lato (Regular, Bold, Black), served from `public/fonts/`. This replaces the device fonts planned at first.
+- **Hero:** a large dial drawn like the app's, which runs down once from full to two-thirds as the page loads (no motion for people who ask for reduced motion).
+- **Uses:** each use gets a small dial in its own timer color.
+- **Your note:** "Why I made it" sits on a white band, like the dial's face on the page.
+- **How it works:** numbered steps, because it really is a sequence.
+- **Questions:** each question beside its answer on wide screens.
+- **Ending:** a closing button to open the timer.
 
 **Analytics:** Vercel Web Analytics only (cookieless), so visits to the page are counted. No PostHog on this page until `analytics-privacy` is decided.
 
