@@ -8,8 +8,8 @@
       AI assistants see all of it. Vercel serves it at /about. Who it's written for, and what it may
       claim, is in docs/audience.md; src/__tests__/public-text.test.ts blocks the phrases we never use.
     -->
-    <title>About Color Chime – A Visual Timer for Kids, Made by a Parent</title>
-    <meta name="description" content="Color Chime is a free visual timer parents use with young kids for toothbrushing, mornings, leaving the playground and bedtime. Made by a dad for his toddler. No download, no account, no ads." />
+    <title>Free Visual Timer for Kids, Made by a Parent | Color Chime</title>
+    <meta name="description" content="A free visual timer for young kids: no ads, no download, no account. Made by a dad for toothbrushing, leaving the park and bedtime." />
     <link rel="canonical" href="https://colorchime.com/about" />
     <meta name="application-name" content="Color Chime" />
     <meta name="theme-color" content="#E9ECEF" media="(prefers-color-scheme: light)" />
@@ -22,7 +22,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Color Chime" />
     <meta property="og:url" content="https://colorchime.com/about" />
-    <meta property="og:title" content="About Color Chime – A Visual Timer for Kids, Made by a Parent" />
+    <meta property="og:title" content="Free Visual Timer for Kids, Made by a Parent | Color Chime" />
     <meta property="og:description" content="A free visual timer for toothbrushing, mornings, leaving the playground and bedtime. Made by a dad for his toddler." />
     <meta property="og:image" content="https://colorchime.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
@@ -33,15 +33,20 @@
       {
         "@context": "https://schema.org",
         "@type": "AboutPage",
+        "@id": "https://colorchime.com/about#page",
         "name": "About Color Chime",
         "url": "https://colorchime.com/about",
-        "description": "Why Color Chime was made, how it works, and the everyday moments parents use it for.",
-        "author": { "@type": "Person", "name": "Daniel" },
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://colorchime.com/#website" },
+        "description": "Why Color Chime was made and the everyday moments parents can use it for.",
+        "author": { "@type": "Person", "@id": "https://colorchime.com/about#daniel", "name": "Daniel", "url": "https://colorchime.com/about" },
         "about": {
           "@type": "WebApplication",
+          "@id": "https://colorchime.com/#app",
           "name": "Color Chime",
+          "author": { "@id": "https://colorchime.com/about#daniel" },
           "url": "https://colorchime.com/",
-          "description": "A free visual timer parents use with young kids. Pick a time, a color and a sound; the color shrinks as time runs out, and a chime plays when time’s up.",
+          "description": "A free visual timer for parents to use with young kids. Pick a time, a color and a sound; the color shrinks as time runs out, and a chime plays when time’s up.",
           "image": "https://colorchime.com/og-image.png",
           "applicationCategory": "UtilitiesApplication",
           "operatingSystem": "Any",
@@ -457,8 +462,8 @@
           <div class="use">
             <svg class="dial" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="face" cx="50" cy="50" r="49" /><circle class="ghost" cx="50" cy="50" r="40" fill="#0090FF" /><path d="M 50 50 L 90.00 50.00 A 40 40 0 1 1 50 10 Z" fill="#0090FF" /></svg>
             <div>
-              <h3>Brushing teeth for two minutes</h3>
-              <p>The American Dental Association suggests children brush twice a day for at least two minutes. Set a 2-minute toothbrushing timer, and your child keeps brushing until the color is gone. <a class="source" href="https://www.mouthhealthy.org/life-stages/babies-and-kids/fun-ways-to-encourage-kids-to-brush">Source: MouthHealthy, from the ADA</a></p>
+              <h3>A 2-minute timer for brushing teeth</h3>
+              <p>The American Dental Association suggests children brush twice a day for at least two minutes. <a href="/">Set a 2-minute toothbrushing timer</a>, and your child keeps brushing until the color is gone. <a class="source" href="https://www.mouthhealthy.org/life-stages/babies-and-kids/fun-ways-to-encourage-kids-to-brush">Source: MouthHealthy, from the ADA</a></p>
             </div>
           </div>
           <div class="use">
@@ -521,7 +526,7 @@
       </section>
 
       <section class="wrap also" aria-labelledby="also">
-        <h2 id="also">Also handy</h2>
+        <h2 id="also">In the classroom, and for kids who need to see time</h2>
         <div class="uses">
           <div class="use">
             <svg class="dial" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="face" cx="50" cy="50" r="49" /><circle class="ghost" cx="50" cy="50" r="40" fill="#46A758" /><path d="M 50 50 L 26.49 82.36 A 40 40 0 0 1 50 10 Z" fill="#46A758" /></svg>
@@ -543,7 +548,7 @@
       <section class="wrap closing" aria-labelledby="try">
         <svg class="dial" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="face" cx="50" cy="50" r="49" /><circle class="ghost" cx="50" cy="50" r="40" fill="#E5484D" /><path d="M 50 50 L 83.77 71.43 A 40 40 0 1 1 50 10 Z" fill="#E5484D" /><use href="#ticks" /></svg>
         <h2 id="try">Free, on the phone you already have</h2>
-        <a class="button" href="/">Open the timer</a>
+        <a class="button" href="/">Start a free visual timer</a>
         <p class="privacy">
           No account and no sign-up. Settings, favorite times and timer history are saved only in the browser on your
           device. The site uses analytics to see how the timer is used, and records some visits to see where people get

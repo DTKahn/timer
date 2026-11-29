@@ -20,6 +20,30 @@ describe('web page details', () => {
     expect(JSON.parse(match![1])).toMatchObject({ '@type': 'WebApplication', name: 'Color Chime' });
   });
 
+  it('names the site for search results', () => {
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) =>
+      JSON.parse(m[1]),
+    );
+    expect(blocks).toContainEqual(
+      expect.objectContaining({
+        '@type': 'WebSite',
+        '@id': 'https://colorchime.com/#website',
+        name: 'Color Chime',
+        alternateName: ['Colour Chime'],
+        url: 'https://colorchime.com/',
+      }),
+    );
+    expect(blocks).toContainEqual(expect.objectContaining({ '@type': 'WebApplication', '@id': 'https://colorchime.com/#app' }));
+  });
+
+  it('gives crawlers that skip JavaScript real text and a link to the About page', () => {
+    // People with JavaScript never see this, so the timer screen doesn't change.
+    const noscript = html.match(/<noscript>([\s\S]*?)<\/noscript>/)![1];
+    expect(noscript).toContain('<a href="/about">');
+    expect(noscript).toContain('visual timer');
+    expect(noscript).toContain('no ads');
+  });
+
   it('points at files that exist', () => {
     for (const file of ['manifest.webmanifest', 'apple-touch-icon.png', 'og-image.png']) {
       expect(html).toContain(`/${file}`);

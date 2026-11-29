@@ -21,7 +21,7 @@
       which the app puts back in the tab whenever the timer is idle.
     -->
     <title>Color Chime – Visual Timer for Kids</title>
-    <meta name="description" content="A free, colorful visual timer parents use with young kids. Pick a color and a sound, watch the color shrink as time runs out, and hear a chime when time’s up." />
+    <meta name="description" content="A free, colorful visual timer for parents to use with young kids. Pick a color and a sound, watch the color shrink as time runs out, and hear a chime when time’s up." />
     <link rel="canonical" href="https://colorchime.com/" />
     <meta name="apple-mobile-web-app-title" content="Color Chime" />
     <meta name="application-name" content="Color Chime" />
@@ -43,15 +43,28 @@
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
+        "@id": "https://colorchime.com/#app",
         "name": "Color Chime",
         "url": "https://colorchime.com/",
-        "description": "A free, colorful visual timer parents use with young kids. Pick a color and a sound, watch the color shrink as time runs out, and hear a chime when time’s up.",
+        "description": "A free, colorful visual timer for parents to use with young kids. Pick a color and a sound, watch the color shrink as time runs out, and hear a chime when time’s up.",
         "image": "https://colorchime.com/og-image.png",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Any",
         "browserRequirements": "Requires JavaScript",
         "isAccessibleForFree": true,
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Person", "@id": "https://colorchime.com/about#daniel", "name": "Daniel", "url": "https://colorchime.com/about" }
+      }
+    </script>
+    <!-- The site's name, so search results show "Color Chime" rather than the bare address. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://colorchime.com/#website",
+        "name": "Color Chime",
+        "alternateName": ["Colour Chime"],
+        "url": "https://colorchime.com/"
       }
     </script>
     <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
@@ -100,9 +113,18 @@
   </head>
 
   <body>
-    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <!--
+      Shown only without JavaScript, so people using the timer never see it. Many AI crawlers don't run
+      JavaScript, so this is the only text they find here, and the link is how they reach the About page.
+      Keep it an accurate description of the timer.
+    -->
     <noscript>
-      You need to enable JavaScript to run this app.
+      <p>
+        Color Chime is a free visual timer for young kids, for parents to use at home and on the go. Pick a time, a
+        color and a sound: the color shrinks as time runs out, and a chime plays when time is up. It works in the
+        browser on any phone, tablet or computer, with no ads, no download and no account.
+      </p>
+      <p>The timer needs JavaScript to run. <a href="/about">About Color Chime</a></p>
     </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>

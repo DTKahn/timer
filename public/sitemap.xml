@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Update a page's lastmod when its content changes; search engines ignore dates that aren't kept accurate. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://colorchime.com/</loc>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://colorchime.com/about</loc>
+    <lastmod>2026-11-28</lastmod>
   </url>
 </urlset>

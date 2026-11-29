@@ -14,6 +14,7 @@ Each item has a short **slug**. That slug is also the item's branch name and app
 ## In progress
 
 - **`about-page`: an About page for search and AI assistants.** A hand-written page at `/about`, written to parents in Daniel's voice, reached from one row in Settings, the sitemap and `llms.txt`. The timer screen doesn't change. Who it's for and what it may claim are in `docs/audience.md`. Spec and plan are in `docs/superpowers/` (approved Nov 28).
+  - **After it ships:** in Google Search Console, inspect `/about` and request indexing; submit it in Bing Webmaster Tools; check Vercel's Firewall isn't blocking AI bots; check `curl -A GPTBot https://colorchime.com/about` returns the full page.
 - **`paper-collage`: construction-paper look.** A hand-made, cut-paper style for the timer.
   - Spikes on `paper-a-svg` (SVG paper pieces), `paper-b-skia` (Skia) and `paper-c-images` (pre-drawn images). `paper-collage` is ahead of them.
   - No spec yet.
@@ -27,8 +28,8 @@ Each item has a short **slug**. That slug is also the item's branch name and app
   - **Build:** a privacy page; an "ignore this device" switch so Daniel's own testing isn't counted or recorded.
 - **`hosting-cleanup`: small fixes left over from the move to Vercel.**
   - Settings shows `()` instead of the commit on builds deployed from the CLI. Change `?? 'dev'` to `|| 'dev'` in `src/app/settings.tsx`.
-  - Long-lived cache headers for `/_expo/static/*` and `/assets/*` in `vercel.json`.
-  - Missing asset files return the app page with a 200. Keep them out of the catch-all rewrite.
+  - Long-lived cache headers for `/_expo/static/*`, `/assets/*` and `/fonts/*` in `vercel.json`.
+  - Missing asset files, and mistyped pages like `/abuot`, return the app page with a 200, which search engines treat as a "soft 404". Keep assets out of the catch-all rewrite, and consider a real not-found response for unknown pages.
   - The old-address redirect is case-sensitive (`/Timer/...`). Add the `i` flag in `pages-redirect/index.html`.
   - `.gitignore` ignores every `.env*` file. Narrow it to `.env*.local`.
   - Three lint warnings (`require()` imports) in `src/analytics/__tests__/start-analytics.web.test.ts`.
@@ -49,6 +50,12 @@ Each item has a short **slug**. That slug is also the item's branch name and app
   - **Must happen before** `ios-testflight` or `android-play-store`.
 
 - **`search-query-review`: check what people actually search for.** About four weeks after `about-page` ships (around Dec 26, 2026), look at the real search queries in Google Search Console and Bing Webmaster Tools, update the word list in `docs/audience.md`, and adjust the About page's headings to match.
+- **`getting-mentioned`: get Color Chime mentioned elsewhere.** AI assistants and search mostly recommend what other sites mention, and the SEO review of the About page (Nov 28) called this the biggest long-term lever. Point everything at the About page. In order:
+  - Find roundups like "best free visual timer for kids" and "visual timer app no ads", and email their authors with Daniel's story (a dad who couldn't find an ad-free one).
+  - Product Hunt, and Show HN.
+  - Pinterest pins of the dials, linking to the About page (later, to use-case pages).
+  - Parenting communities, only where their rules allow it. Teacher groups and lists of free classroom tools.
+  - Link the site and the store listings to each other once the store apps exist.
 
 ## Later
 
@@ -71,6 +78,7 @@ Each item has a short **slug**. That slug is also the item's branch name and app
   - Check on an iPhone home-screen install that the About page's header clears the notch (`viewport-fit=cover` is on; the page pads by the safe-area insets).
   - The Settings "About Color Chime" row is a small tap target right above the version line. Give it more padding or `hitSlop`.
   - On iOS and Android, catch a failed `openBrowserAsync` in `src/components/about-link.tsx`.
+  - Fonts: convert the Lato files to WOFF2 (about half the size), preload only the Black weight, and reduce the layout jump when Lato replaces the fallback font on the big heading.
   - On the web, opening About while a timer runs leaves the app, so the chime doesn't play until you come back.
   - Wording elsewhere: `analytics-privacy` should note the About page's closing note is now a second privacy statement; `synced-preferences` should list `public/about.html` with the "no accounts" wording; `public/manifest.webmanifest` still describes the app as "for kids".
 
@@ -82,7 +90,8 @@ Each item has a short **slug**. That slug is also the item's branch name and app
   - Needs static rendering (`web.output: "static"`) and per-page titles. The root layout (`src/app/_layout.tsx`) draws nothing until saved settings and fonts load, so content pages must render without waiting for that, or their built HTML is empty.
   - The privacy page from `analytics-privacy` could be the first of these pages.
 - **Ready-made timer links (web):** pages like `/10-minute-timer` that open a timer already set, plus a plain link (such as `?m=10`) to share. The plain link tells search engines it's the same page as the home page.
-- **Getting mentioned elsewhere:** AI assistants and search mostly recommend what other sites mention. Teachers (lists of free classroom tools, Pinterest, teacher groups), parents (Pinterest, parenting communities), Product Hunt, and occupational and speech therapist blogs. Link the site and the store listings to each other once the store apps exist.
+  - Build the plain links before the use-case pages: every content page and outside mention works better when it opens a timer already set (SEO review, Nov 28).
+  - Google's own built-in timer takes most clicks for plain searches like "5 minute timer", so aim pages at "visual" or "for kids" versions.
 - **AI app directories:** a small MCP server with a timer widget (an MCP App) on colorchime.com, listed in ChatGPT's app directory, Claude's Connectors Directory and Google's Connected Apps (Gemini and Search). One build covers all three.
   - ChatGPT doesn't allow apps that explicitly target children under 13, so it would be described as a tool for parents and teachers.
   - Needs no sign-in. Does need a privacy page, a support contact, screenshots, and verification on the OpenAI Platform.
@@ -105,6 +114,12 @@ Each item has a short **slug**. That slug is also the item's branch name and app
 ## Decision log
 
 Newest first. Add an entry whenever an item's scope or approach changes after it's agreed, or the planning process in `AGENTS.md` changes.
+
+- **2026-11-28: SEO review of the About page applied** (`about-page`).
+  - The About page's title leads with what parents search for ("Free Visual Timer for Kids, Made by a Parent | Color Chime"), since it's the site's only page with text.
+  - The timer's page gets text inside `<noscript>`, which only crawlers that skip JavaScript see, with a link to the About page. The timer screen doesn't change.
+  - "Parents use" and "families use" are now banned wording, like "used by": we say "for parents to use".
+  - `getting-mentioned` moved from Ideas to Next.
 
 - **2026-11-28: About page trimmed and retold** (`about-page`).
   - "How it works" and the questions section were removed: they repeated what the timer shows and weren't likely to help search. Daniel asked to keep only content that helps people find the page.

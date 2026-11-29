@@ -13,7 +13,16 @@ describe('the public text', () => {
   });
 
   it('links the about page from llms.txt', () => {
-    expect(llms).toContain('https://colorchime.com/about');
+    const line = llms.split('\n').find((l) => l.includes('https://colorchime.com/about'));
+    expect(line).toBeDefined();
+    expect(line!.toLowerCase()).not.toContain('how it works');
+  });
+
+  it('dates every page in the sitemap', () => {
+    const sitemap = read('public/sitemap.xml');
+    const urls = sitemap.match(/<url>[\s\S]*?<\/url>/g)!;
+    expect(urls.length).toBe(2);
+    for (const url of urls) expect(url).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
   });
 
   it('speaks to parents', () => {
@@ -35,6 +44,8 @@ describe('the public text', () => {
     /therap/,
     /proven/,
     /reduces? (meltdowns|tantrums)/,
+    // Describes who uses it, which we can't show: say "for parents to use" instead.
+    /(parents|families) use/,
   ];
 
   it.each(['public/about.html', 'public/index.html', 'public/llms.txt'])(

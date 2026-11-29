@@ -27,8 +27,12 @@ const jsonLd = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?
 
 describe('the About page', () => {
   it('has its own title, description and canonical', () => {
-    expect(html).toContain('<title>About Color Chime – A Visual Timer for Kids, Made by a Parent</title>');
-    expect(html).toMatch(/<meta name="description" content="[^"]{50,}" \/>/);
+    expect(html).toContain('<title>Free Visual Timer for Kids, Made by a Parent | Color Chime</title>');
+    // Google cuts descriptions at about 155–160 characters.
+    const description = html.match(/<meta name="description" content="([^"]+)" \/>/)![1];
+    expect(description.length).toBeGreaterThanOrEqual(100);
+    expect(description.length).toBeLessThanOrEqual(155);
+    expect(description).toContain('no ads');
     expect(html).toContain('<link rel="canonical" href="https://colorchime.com/about" />');
     expect(html).toContain('<meta property="og:url" content="https://colorchime.com/about" />');
     expect(html).toContain('<meta property="og:image" content="https://colorchime.com/og-image.png" />');
@@ -44,10 +48,15 @@ describe('the About page', () => {
   it('describes itself as structured data that parses', () => {
     const about = jsonLd.find((d) => d['@type'] === 'AboutPage');
     expect(about).toMatchObject({
+      '@id': 'https://colorchime.com/about#page',
       url: 'https://colorchime.com/about',
-      about: { '@type': 'WebApplication', name: 'Color Chime' },
-      author: { '@type': 'Person', name: 'Daniel' },
+      inLanguage: 'en',
+      isPartOf: { '@id': 'https://colorchime.com/#website' },
+      about: { '@type': 'WebApplication', '@id': 'https://colorchime.com/#app', name: 'Color Chime' },
+      author: { '@type': 'Person', '@id': 'https://colorchime.com/about#daniel', name: 'Daniel' },
     });
+    expect(about.about.author).toEqual({ '@id': 'https://colorchime.com/about#daniel' });
+    expect(JSON.stringify(about).toLowerCase()).not.toContain('how it works');
   });
 
   it('tells why Daniel made it, in his own words', () => {
@@ -97,6 +106,13 @@ describe('the About page', () => {
 
   it('links to the timer', () => {
     expect(html).toContain('href="/"');
+  });
+
+  it('describes the timer in the words of the links to it', () => {
+    // The timer's own page has no text crawlers can read, so link text says what it is.
+    const linkTexts = [...body.matchAll(/<a[^>]* href="\/"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => plain(m[1]));
+    expect(linkTexts).toContain('Start a free visual timer');
+    expect(linkTexts).toContain('Set a 2-minute toothbrushing timer');
   });
 
   /** Runs the page's analytics snippet as if loaded at `hostname`; returns the script URLs it adds. */

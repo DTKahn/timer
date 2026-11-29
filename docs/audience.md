@@ -42,7 +42,7 @@ Transitions are what most parents struggle with, so they lead.
 
 ## What we never say
 
-- That anyone uses it whom we haven't seen use it: no "used by teachers", "used by therapists", "loved by thousands of families".
+- That anyone uses it whom we haven't seen use it: no "used by teachers", "used by therapists", "loved by thousands of families", or "parents use" and "families use" (say "for parents to use").
 - That it helps with, treats or improves a condition, behavior or health, such as "helps kids with ADHD" or "reduces meltdowns".
 - Reviews, testimonials, ratings or numbers of users that we don't have.
 - General facts ("visual timers are often recommended for…") without a link to a credible source.
