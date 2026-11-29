@@ -63,6 +63,30 @@ describe('the About page', () => {
     expect(jsonLd.some((d) => d['@type'] === 'FAQPage')).toBe(false);
   });
 
+  it('draws no arc that starts where it ends (browsers skip those, leaving odd shapes)', () => {
+    const paths = [...body.matchAll(/<path[^>]* d="([^"]+)"/g)].map((m) => m[1]);
+    expect(paths.length).toBeGreaterThan(0);
+    for (const d of paths) {
+      const tokens = d.trim().split(/[\s,]+/);
+      let x = 0;
+      let y = 0;
+      for (let i = 0; i < tokens.length; ) {
+        const command = tokens[i++];
+        if (command === 'M' || command === 'L') {
+          x = Number(tokens[i++]);
+          y = Number(tokens[i++]);
+        } else if (command === 'A') {
+          i += 5;
+          const ex = Number(tokens[i++]);
+          const ey = Number(tokens[i++]);
+          expect({ d, from: [x, y] }).not.toEqual({ d, from: [ex, ey] });
+          x = ex;
+          y = ey;
+        }
+      }
+    }
+  });
+
   it('points at files that exist', () => {
     const local = [...html.matchAll(/(?:href|src)="(\/[^"#]+\.[a-z0-9]+)"|url\('(\/[^']+)'\)/g)].map((m) => m[1] ?? m[2]);
     expect(local).toContain('/fonts/Lato_900Black.ttf');
