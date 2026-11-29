@@ -12,7 +12,7 @@ export type Release = {
 export const RELEASES: Release[] = [
   {
     version: '0.16.0',
-    date: 'Nov 28, 2026, 22:50',
+    date: 'Nov 28, 2026, 23:12',
     name: 'Links that open a timer already set',
     changes: [
       'A link like colorchime.com/?t=2m opens the timer set to 2 minutes, ready to start.',
