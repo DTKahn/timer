@@ -68,6 +68,8 @@ If a sourced sentence about visual timers and transitions (or naming ADHD or aut
 
 **Changed Nov 28, at Daniel's request:** "How it works" and "Questions parents ask" were removed. Both repeated what the timer and the opening paragraph already show, and neither was likely to bring in searches (Google no longer shows question-and-answer results for most sites). The privacy answer became a short note at the end, and "With a group of kids" was added to the uses.
 
+**Added Nov 28, after an SEO review, with Daniel's OK:** an "At a glance" list of the timer's features, beside two phone screenshots (the color picker, and a multi-color timer running), served from `public/screenshots/` as WebP. The same features and screenshots are in the app's structured data on both pages. Two sentences were cut because they were unsourced or untested: "Some children find it hard to picture how long 'ten minutes' is" and "can be read from across the room".
+
 **Look:** the app's background, text and accent colors, light and dark (following the device), one readable column on phones.
 
 Restyled on Nov 28 at Daniel's request for a cleaner, modern look:

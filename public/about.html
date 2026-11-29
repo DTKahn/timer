@@ -52,7 +52,9 @@
           "operatingSystem": "Any",
           "browserRequirements": "Requires JavaScript",
           "isAccessibleForFree": true,
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "featureList": ["Any time in hours, minutes and seconds, plus favorites", "20 colors, a custom color, or several colors at once as rings", "Sounds for when time is up: bell, bird, guitar, watch or silent", "Pause, resume and reset", "Keep the screen on while the timer runs", "History of past timers", "Light and dark mode", "Works in any browser on phones, tablets and computers, and can be added to the home screen", "Free, with no ads, no account and no download"],
+          "screenshot": ["https://colorchime.com/screenshots/color-picker.webp", "https://colorchime.com/screenshots/multi-color-rings.webp"]
         }
       }
     </script>
@@ -280,6 +282,40 @@
         font-weight: 700;
       }
 
+      /* At a glance: the facts beside two phone screenshots. */
+      .glance {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        gap: clamp(32px, 6vw, 72px);
+        align-items: start;
+      }
+      .facts {
+        margin: 0;
+        padding-left: 1.2em;
+        max-width: var(--measure);
+      }
+      .facts li {
+        margin: 0.45em 0;
+        padding-left: 0.2em;
+      }
+      .facts li::marker {
+        color: var(--red);
+      }
+      .phones {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        max-width: 440px;
+      }
+      .phones img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 22px;
+        border: 6px solid var(--text);
+        background: var(--page);
+      }
+
       /* Ways to use it: each moment gets its own timer color. */
       .uses {
         display: grid;
@@ -346,6 +382,9 @@
       }
 
       @media (max-width: 860px) {
+        .glance {
+          grid-template-columns: minmax(0, 1fr);
+        }
         .uses {
           grid-template-columns: minmax(0, 1fr);
         }
@@ -456,6 +495,27 @@
         </div>
       </section>
 
+      <section class="wrap glance" aria-labelledby="glance">
+        <div>
+          <h2 id="glance">At a glance</h2>
+          <ul class="facts">
+            <li>Set any time in hours, minutes and seconds, or tap a favorite: 1, 2, 5, 10 or 30 minutes. Add or remove your own.</li>
+            <li>20 colors, a custom color, or several colors at once as rings.</li>
+            <li>A sound for when time is up: bell, bird, guitar, watch or silent.</li>
+            <li>Pause, resume or reset at any time. The time left also shows in the browser tab.</li>
+            <li>Keep the screen on while the timer runs.</li>
+            <li>A history of the timers you’ve run.</li>
+            <li>Follows your device’s light or dark mode.</li>
+            <li>Works in the browser on phones, tablets and computers, and can be added to your home screen.</li>
+            <li>Free, with no ads, no account and no download.</li>
+          </ul>
+        </div>
+        <div class="phones">
+          <img src="/screenshots/color-picker.webp" width="480" height="1039" loading="lazy" decoding="async" alt="Color Chime’s color picker on a phone: 20 large color buttons to choose from" />
+          <img src="/screenshots/multi-color-rings.webp" width="480" height="1039" loading="lazy" decoding="async" alt="Color Chime running on a phone in multi-color mode: red, amber and blue rings with 34 seconds left" />
+        </div>
+      </section>
+
       <section class="wrap" aria-labelledby="uses">
         <h2 id="uses">Ways to use it with your child</h2>
         <div class="uses">
@@ -532,14 +592,14 @@
             <svg class="dial" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="face" cx="50" cy="50" r="49" /><circle class="ghost" cx="50" cy="50" r="40" fill="#46A758" /><path d="M 50 50 L 26.49 82.36 A 40 40 0 0 1 50 10 Z" fill="#46A758" /></svg>
             <div>
               <h3>In the classroom</h3>
-              <p>Open it on a projector or smart board for clean-up, centers or quiet reading. The big, clear colors can be read from across the room.</p>
+              <p>Open it on a projector or smart board for clean-up, centers or quiet reading.</p>
             </div>
           </div>
           <div class="use">
             <svg class="dial" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="face" cx="50" cy="50" r="49" /><circle class="ghost" cx="50" cy="50" r="40" fill="#AD7F58" /><path d="M 50 50 L 88.04 62.36 A 40 40 0 1 1 50 10 Z" fill="#AD7F58" /></svg>
             <div>
               <h3>For kids who need to see time</h3>
-              <p>Some children find it hard to picture how long “ten minutes” is. The shrinking color shows it without numbers or reading.</p>
+              <p>The shrinking color shows how much time is left, without numbers or reading.</p>
             </div>
           </div>
         </div>

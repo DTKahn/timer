@@ -120,6 +120,7 @@ Newest first. Add an entry whenever an item's scope or approach changes after it
   - The timer's page gets text inside `<noscript>`, which only crawlers that skip JavaScript see, with a link to the About page. The timer screen doesn't change.
   - "Parents use" and "families use" are now banned wording, like "used by": we say "for parents to use".
   - `getting-mentioned` moved from Ideas to Next.
+  - Daniel's follow-up calls: an "At a glance" feature list and two phone screenshots added (a list of facts, unlike the removed "How it works" steps), two unproven sentences cut, and no contact email in the footer.
 
 - **2026-11-28: About page trimmed and retold** (`about-page`).
   - "How it works" and the questions section were removed: they repeated what the timer shows and weren't likely to help search. Daniel asked to keep only content that helps people find the page.

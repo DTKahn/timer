@@ -72,6 +72,40 @@ describe('the About page', () => {
     expect(jsonLd.some((d) => d['@type'] === 'FAQPage')).toBe(false);
   });
 
+  it('only says what we know is true', () => {
+    // Unsourced, or not tried yet (Nov 28): see "What we never say" in docs/audience.md.
+    expect(visible).not.toContain('hard to picture');
+    expect(visible).not.toContain('across the room');
+  });
+
+  it('lists the timer’s features at a glance', () => {
+    for (const text of ['At a glance', '20 colors', 'bell, bird, guitar, watch', 'home screen', 'Keep the screen on']) {
+      expect(visible).toContain(text);
+    }
+    const app = jsonLd.find((d) => d['@type'] === 'AboutPage').about;
+    expect(app.featureList.length).toBeGreaterThanOrEqual(5);
+    // The same app is described on the timer's page; keep the two descriptions in step.
+    const index = readFileSync('public/index.html', 'utf8');
+    const indexApp = [...index.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map((m) => JSON.parse(m[1]))
+      .find((d) => d['@type'] === 'WebApplication');
+    expect(indexApp.featureList).toEqual(app.featureList);
+    expect(indexApp.screenshot).toEqual(app.screenshot);
+  });
+
+  it('shows the timer on a phone', () => {
+    const images = [...body.matchAll(/<img [^>]*>/g)].map((m) => m[0]);
+    expect(images.length).toBeGreaterThanOrEqual(2);
+    for (const img of images) {
+      expect(img).toMatch(/ src="\/screenshots\/[a-z0-9-]+\.webp"/);
+      expect(img).toMatch(/ alt="[^"]{20,}"/);
+      expect(img).toMatch(/ width="\d+" height="\d+"/);
+    }
+    const app = jsonLd.find((d) => d['@type'] === 'AboutPage').about;
+    const srcs = images.map((img) => `https://colorchime.com${img.match(/ src="([^"]+)"/)![1]}`);
+    expect(app.screenshot).toEqual(srcs);
+  });
+
   it('draws no arc that starts where it ends (browsers skip those, leaving odd shapes)', () => {
     const paths = [...body.matchAll(/<path[^>]* d="([^"]+)"/g)].map((m) => m[1]);
     expect(paths.length).toBeGreaterThan(0);
