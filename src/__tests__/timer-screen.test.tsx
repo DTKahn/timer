@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { Dimensions } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
@@ -71,7 +71,7 @@ describe('timer links', () => {
     mockParams = { t: '2m' };
     await renderScreen();
     expect(useTimer.getState().timer).toEqual({ status: 'idle', durationMs: 120_000 });
-    expect(mockSetParams).toHaveBeenCalledWith({ t: undefined });
+    await waitFor(() => expect(mockSetParams).toHaveBeenCalledWith({ t: undefined }));
   });
 
   it('replaces a running timer and records it as cancelled', async () => {
@@ -88,6 +88,7 @@ describe('timer links', () => {
   ])('leaves the timer alone for %s', async (_, params) => {
     mockParams = params;
     await renderScreen();
+    await act(() => new Promise((resolve) => setTimeout(resolve, 10)));
     expect(useTimer.getState().timer).toEqual({ status: 'idle', durationMs: FIVE_MINUTES });
     expect(mockSetParams).not.toHaveBeenCalled();
   });

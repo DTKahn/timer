@@ -37,13 +37,16 @@ export default function TimerScreen() {
   const [draftEmpty, setDraftEmpty] = useState(false);
 
   // A link like /?t=2m opens the timer set to that time, waiting for Start. The time is then taken
-  // out of the address, so reloading the page can't reset a timer that's running.
+  // out of the address, so reloading the page can't reset a timer that's running. Expo Router
+  // (SDK 58) doesn't update the web address for a change made while the app first draws, so the
+  // clearing waits a moment.
   const { t } = useLocalSearchParams<{ t?: string | string[] }>();
   useEffect(() => {
     const durationMs = parseTimerLink(t);
     if (durationMs === null) return;
     setDuration(durationMs);
-    router.setParams({ t: undefined });
+    const clear = setTimeout(() => router.setParams({ t: undefined }), 0);
+    return () => clearTimeout(clear);
   }, [t, setDuration]);
 
   // Everything is sized to the space the screen actually gets, measured after every change. The

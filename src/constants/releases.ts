@@ -11,6 +11,15 @@ export type Release = {
 /** Newest first. Add an entry for every release and match `version` in app.json. */
 export const RELEASES: Release[] = [
   {
+    version: '0.16.0',
+    date: 'Nov 28, 2026, 22:50',
+    name: 'Links that open a timer already set',
+    changes: [
+      'A link like colorchime.com/?t=2m opens the timer set to 2 minutes, ready to start.',
+      'The About page’s toothbrushing link now opens a 2-minute timer.',
+    ],
+  },
+  {
     version: '0.15.0',
     date: 'Nov 28, 2026, 22:13',
     name: 'An About page',

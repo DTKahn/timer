@@ -1,3 +1,5 @@
+import { parseTimerLink } from '@/timer/timer-link';
+
 // The project has no Node type definitions, so type the one fs call used here.
 const { readFileSync } = jest.requireActual<{
   readFileSync(path: string, encoding: 'utf8'): string;
@@ -151,8 +153,11 @@ describe('the About page', () => {
   });
 
   it('describes the timer in the words of the links to it', () => {
-    // The timer's own page has no text crawlers can read, so link text says what it is.
-    const linkTexts = [...body.matchAll(/<a[^>]* href="\/"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => plain(m[1]));
+    // The timer's own page has no text crawlers can read, so link text says what it is. Links that
+    // open it already set (/?t=2m) still point at that page.
+    const linkTexts = [...body.matchAll(/<a[^>]* href="\/(?:\?t=[^"]*)?"[^>]*>([\s\S]*?)<\/a>/g)].map((m) =>
+      plain(m[1]),
+    );
     expect(linkTexts).toContain('Start a free visual timer');
     expect(linkTexts).toContain('Set a 2-minute toothbrushing timer');
   });
@@ -193,5 +198,19 @@ describe('the About page', () => {
   it('says what gets saved, including that some visits are recorded', () => {
     expect(visible).toContain('No account');
     expect(visible).toContain('records some visits');
+  });
+});
+
+describe('timer links on the public pages', () => {
+  it('the toothbrushing link opens a 2-minute timer', () => {
+    expect(body).toMatch(/<a href="\/\?t=2m">Set a 2-minute toothbrushing timer<\/a>/);
+  });
+
+  it('every timer link opens a time the timer can use', () => {
+    const links = ['public/about.html', 'public/index.html', 'public/llms.txt'].flatMap((file) =>
+      [...readFileSync(file, 'utf8').matchAll(/\?t=([^"&)`\s,]+)/g)].map((m) => m[1]),
+    );
+    expect(links.length).toBeGreaterThan(0);
+    for (const t of links) expect([t, parseTimerLink(t)]).not.toEqual([t, null]);
   });
 });

@@ -7,6 +7,7 @@ It runs in any web browser at https://colorchime.com, on phones, tablets, comput
 ## What it does
 
 - Set any time in hours, minutes, and seconds, or tap a favorite such as 1, 2, 5, 10, or 30 minutes. Favorites can be added and removed.
+- A link can open the timer already set: add `?t=` and the time, like https://colorchime.com/?t=2m for two minutes, `?t=1m30s`, or `?t=1h30m`. The timer waits for Start.
 - Choose from 20 colors for the dial or make a custom one, or pick several colors at once, which split the dial into rings.
 - Choose the sound for when time is up: bell, bird, guitar, watch, or silent.
 - Pause, resume, and reset at any time. The time left also shows in the browser tab.
