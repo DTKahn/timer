@@ -17,6 +17,7 @@ npx expo install <package>  # ALWAYS use instead of npm/yarn/pnpm/bun add — re
 npx expo start              # start the dev server
 npm run check               # lint, typecheck and tests (Vercel runs this before every build)
 npm run deps:report         # the monthly dependency report (see Keeping up to date)
+npm run screenshots         # retake the About page's phone screenshots from the current app
 npx expo-doctor             # diagnose dependency and config issues
 npx expo install --fix      # fix incompatible package versions
 ```
@@ -62,6 +63,14 @@ Changes that only touch planning and docs (`ROADMAP.md`, `docs/`, `AGENTS.md`, `
 ## Releases
 
 Every merge to `main` deploys to production on Vercel (https://colorchime.com) and is a release. Try changes first on the branch's Vercel preview link, or on the `staging` branch's fixed link, before merging. Before merging, add an entry at the top of `src/constants/releases.ts` and set the same `version` in `app.json`: bump the middle number for new features, the last number for fixes only. Set `date` to the merge time. Write the name and changes in plain, non-technical language about what's different for the person using the app — the name is the most important change or changes, and each change is one sentence.
+
+**Keep the public pages true.** When a release changes what the timer does or how it looks, update in the same branch:
+- the About page (`public/about.html`): its "At a glance" list and the app's structured data;
+- the structured data in `public/index.html`, and `public/llms.txt`;
+- the screenshots, with `npm run screenshots`;
+- the page's `<lastmod>` date in `public/sitemap.xml`.
+
+`src/__tests__/public-facts.test.ts` fails when the colors, sounds or default favorites change and these pages don't. It can't see new features or a new look, so those are on whoever makes the release. Who the pages are written for, and what they may claim, is in `docs/audience.md`.
 
 If a release breaks the live site, roll back to the previous deployment in Vercel first (Instant Rollback), then fix on a branch. If something works locally but not on Vercel, redeploy without the build cache before digging further.
 

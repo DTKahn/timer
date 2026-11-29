@@ -106,6 +106,14 @@ describe('the About page', () => {
     expect(app.screenshot).toEqual(srcs);
   });
 
+  it('shows only screenshots that npm run screenshots makes', () => {
+    const script = readFileSync('scripts/screenshots.mjs', 'utf8');
+    const list = script.slice(script.indexOf('const SCENES = ['), script.indexOf('\n];', script.indexOf('const SCENES = [')));
+    const scenes = [...list.matchAll(/name: '([a-z0-9-]+)'/g)].map((m) => m[1]);
+    const shown = [...body.matchAll(/ src="\/screenshots\/([a-z0-9-]+)\.webp"/g)].map((m) => m[1]);
+    expect(shown.sort()).toEqual(scenes.sort());
+  });
+
   it('draws no arc that starts where it ends (browsers skip those, leaving odd shapes)', () => {
     const paths = [...body.matchAll(/<path[^>]* d="([^"]+)"/g)].map((m) => m[1]);
     expect(paths.length).toBeGreaterThan(0);

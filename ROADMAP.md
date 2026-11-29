@@ -84,6 +84,7 @@ Each item has a short **slug**. That slug is also the item's branch name and app
 
 - **Dial drawn at size zero:** opening a picker briefly draws a dial with size 0, so `src/components/pie-dial.tsx` (`face = c - 1`) logs "<circle> attribute r: A negative value is not valid" twice in the browser console. Harmless; seen on the live site on Nov 27. Clamp the radius at 0 or skip drawing at size 0.
 - **Crayon Timer:** a crayon-themed look, or a brand for it. Kept separate from the main name so the app isn't tied to one style.
+- **Reuse `npm run screenshots` for the visual version history:** the "Color Chime Evolution" artifact's screens were made with throwaway puppeteer scripts that aren't in the repo. Its scenes (running, finished, pickers, Settings) could become scenes in `scripts/screenshots.mjs`, with an option to write them somewhere other than `public/screenshots/`.
 - **Content pages for search (web):** separate, readable pages that people find through search, while the timer screen stays exactly as it is. Discussed Nov 24 as the step after `seo-basics`.
   - Use-case pages (bedtime, tidy-up, toothbrushing, screen time, classroom transitions) and a "Why Color Chime" page. Each has a button that opens the timer already set.
   - Reached from one row in Settings (a real link, so search engines can follow it), the sitemap, and links between the pages. Nothing is added to the timer screen.
@@ -114,6 +115,12 @@ Each item has a short **slug**. That slug is also the item's branch name and app
 ## Decision log
 
 Newest first. Add an entry whenever an item's scope or approach changes after it's agreed, or the planning process in `AGENTS.md` changes.
+
+- **2026-11-28: keeping the public pages true as the app changes** (`about-page`).
+  - AGENTS.md's Releases section gains "Keep the public pages true": when a release changes what the timer does or how it looks, the About page, the structured data, `llms.txt`, the screenshots and the sitemap date are updated in the same branch.
+  - A test compares the colors, sounds and default favorites the pages mention with the app's code, and fails the build when they differ.
+  - `npm run screenshots` retakes the About page's phone screenshots from the current app, with a frozen clock so they come out the same every time. It drives the installed Chrome directly, so it adds no packages.
+  - Daniel chose all three, including building the script now rather than later.
 
 - **2026-11-28: SEO review of the About page applied** (`about-page`).
   - The About page's title leads with what parents search for ("Free Visual Timer for Kids, Made by a Parent | Color Chime"), since it's the site's only page with text.
