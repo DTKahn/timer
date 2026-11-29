@@ -26,8 +26,8 @@ Each item has a short **slug**. That slug is also the item's branch name and app
   - **Build:** a privacy page; an "ignore this device" switch so Daniel's own testing isn't counted or recorded.
 - **`hosting-cleanup`: small fixes left over from the move to Vercel.**
   - Settings shows `()` instead of the commit on builds deployed from the CLI. Change `?? 'dev'` to `|| 'dev'` in `src/app/settings.tsx`.
-  - Long-lived cache headers for `/_expo/static/*` and `/assets/*` in `vercel.json`.
-  - Missing asset files return the app page with a 200. Keep them out of the catch-all rewrite.
+  - Long-lived cache headers for `/_expo/static/*`, `/assets/*` and `/fonts/*` in `vercel.json`.
+  - Missing asset files, and mistyped pages like `/abuot`, return the app page with a 200, which search engines treat as a "soft 404". Keep assets out of the catch-all rewrite, and consider a real not-found response for unknown pages.
   - The old-address redirect is case-sensitive (`/Timer/...`). Add the `i` flag in `pages-redirect/index.html`.
   - `.gitignore` ignores every `.env*` file. Narrow it to `.env*.local`.
   - Three lint warnings (`require()` imports) in `src/analytics/__tests__/start-analytics.web.test.ts`.
@@ -47,6 +47,15 @@ Each item has a short **slug**. That slug is also the item's branch name and app
   - **Before starting, Daniel:** run a trademark search for "Color Chime" and "Colour Chime".
   - **Must happen before** `ios-testflight` or `android-play-store`.
 
+- **`about-page-indexing`: get the About page indexed (right after 0.15.0).** In Google Search Console, inspect `/about` and request indexing; submit it in Bing Webmaster Tools; check Vercel's Firewall isn't blocking AI bots; check `curl -A GPTBot https://colorchime.com/about` returns the full page.
+- **`search-query-review`: check what people actually search for.** About four weeks after `about-page` ships (around Dec 26, 2026), look at the real search queries in Google Search Console and Bing Webmaster Tools, update the word list in `docs/audience.md`, and adjust the About page's headings to match.
+- **`getting-mentioned`: get Color Chime mentioned elsewhere.** AI assistants and search mostly recommend what other sites mention, and the SEO review of the About page (Nov 28) called this the biggest long-term lever. Point everything at the About page. In order:
+  - Find roundups like "best free visual timer for kids" and "visual timer app no ads", and email their authors with Daniel's story (a dad who couldn't find an ad-free one).
+  - Product Hunt, and Show HN.
+  - Pinterest pins of the dials, linking to the About page (later, to use-case pages).
+  - Parenting communities, only where their rules allow it. Teacher groups and lists of free classroom tools.
+  - Link the site and the store listings to each other once the store apps exist.
+
 ## Later
 
 - **`ios-testflight`:** ship iOS through TestFlight with EAS.
@@ -57,22 +66,32 @@ Each item has a short **slug**. That slug is also the item's branch name and app
   - The native app still has Expo's placeholder icon: `assets/images/icon.png`, `assets/expo.icon`, the `android-icon-*` files and `splash-icon.png`.
   - Replace both sets together. **Must happen before** `ios-testflight` or `android-play-store`.
 - **`store-listings`:** App Store and Google Play listings. "Color Chime: Visual Timer" in the US; "Colour Chime" listings for en-GB, en-CA and en-AU.
-  - **Decide:** list it as a kids' app (Apple's Kids Category, Google Play's Families program) or as a tool for parents and teachers. The kids' categories restrict third-party analytics and links out of the app, which ties in with `analytics-privacy`. The same framing affects the AI app-directory idea below.
+  - **Decided Nov 28:** listed as a tool for parents, not in Apple's Kids Category or Google Play's Families program (see `docs/audience.md`). Use the About page as the Marketing URL (App Store) and Website (Google Play), and add store badges to it once the listings exist.
 - **`live-activity-widget`:** a Live Activity (Dynamic Island and Lock Screen) and a home-screen widget, through a Swift WidgetKit target added with `@bacons/apple-targets`.
 - **`synced-preferences`:** settings, favorites and history that follow a person across devices. Needs accounts or sync, and a privacy review, since the audience is kids.
   - Accounts would be optional. When they arrive, update the "no accounts" and "no sign-up" wording in `public/llms.txt` (Privacy) and in the link-preview description in `public/index.html`, along with the privacy page.
 
 ## Ideas
 
+- **About page polish (from the `about-page` review, Nov 28):**
+  - Check on an iPhone home-screen install that the About page's header clears the notch (`viewport-fit=cover` is on; the page pads by the safe-area insets).
+  - The Settings "About Color Chime" row is a small tap target right above the version line. Give it more padding or `hitSlop`.
+  - On iOS and Android, catch a failed `openBrowserAsync` in `src/components/about-link.tsx`.
+  - Fonts: convert the Lato files to WOFF2 (about half the size), preload only the Black weight, and reduce the layout jump when Lato replaces the fallback font on the big heading.
+  - On the web, opening About while a timer runs leaves the app, so the chime doesn't play until you come back.
+  - Wording elsewhere: `analytics-privacy` should note the About page's closing note is now a second privacy statement; `synced-preferences` should list `public/about.html` with the "no accounts" wording; `public/manifest.webmanifest` still describes the app as "for kids".
+
 - **Dial drawn at size zero:** opening a picker briefly draws a dial with size 0, so `src/components/pie-dial.tsx` (`face = c - 1`) logs "<circle> attribute r: A negative value is not valid" twice in the browser console. Harmless; seen on the live site on Nov 27. Clamp the radius at 0 or skip drawing at size 0.
 - **Crayon Timer:** a crayon-themed look, or a brand for it. Kept separate from the main name so the app isn't tied to one style.
+- **Reuse `npm run screenshots` for the visual version history:** the "Color Chime Evolution" artifact's screens were made with throwaway puppeteer scripts that aren't in the repo. Its scenes (running, finished, pickers, Settings) could become scenes in `scripts/screenshots.mjs`, with an option to write them somewhere other than `public/screenshots/`.
 - **Content pages for search (web):** separate, readable pages that people find through search, while the timer screen stays exactly as it is. Discussed Nov 24 as the step after `seo-basics`.
   - Use-case pages (bedtime, tidy-up, toothbrushing, screen time, classroom transitions) and a "Why Color Chime" page. Each has a button that opens the timer already set.
   - Reached from one row in Settings (a real link, so search engines can follow it), the sitemap, and links between the pages. Nothing is added to the timer screen.
   - Needs static rendering (`web.output: "static"`) and per-page titles. The root layout (`src/app/_layout.tsx`) draws nothing until saved settings and fonts load, so content pages must render without waiting for that, or their built HTML is empty.
   - The privacy page from `analytics-privacy` could be the first of these pages.
 - **Ready-made timer links (web):** pages like `/10-minute-timer` that open a timer already set, plus a plain link (such as `?m=10`) to share. The plain link tells search engines it's the same page as the home page.
-- **Getting mentioned elsewhere:** AI assistants and search mostly recommend what other sites mention. Teachers (lists of free classroom tools, Pinterest, teacher groups), parents (Pinterest, parenting communities), Product Hunt, and occupational and speech therapist blogs. Link the site and the store listings to each other once the store apps exist.
+  - Build the plain links before the use-case pages: every content page and outside mention works better when it opens a timer already set (SEO review, Nov 28).
+  - Google's own built-in timer takes most clicks for plain searches like "5 minute timer", so aim pages at "visual" or "for kids" versions.
 - **AI app directories:** a small MCP server with a timer widget (an MCP App) on colorchime.com, listed in ChatGPT's app directory, Claude's Connectors Directory and Google's Connected Apps (Gemini and Search). One build covers all three.
   - ChatGPT doesn't allow apps that explicitly target children under 13, so it would be described as a tool for parents and teachers.
   - Needs no sign-in. Does need a privacy page, a support contact, screenshots, and verification on the OpenAI Platform.
@@ -81,6 +100,7 @@ Each item has a short **slug**. That slug is also the item's branch name and app
 
 ## Done
 
+- **`about-page`** (0.15.0, Nov 28, 2026): an About page at `/about` for search and AI assistants, written to parents, with "Why I made Color Chime" in Daniel's own words, the uses with dials in the timer colors, an "At a glance" list with two phone screenshots, and a short privacy note. Restyled in the app's look (Lato, dials). Reached from a Settings row, the sitemap, `llms.txt`, and new crawler-only text on the timer's page. `docs/audience.md` records who we write for and what we never claim; tests enforce the banned claims and keep the feature facts in step with the app; `npm run screenshots` retakes the screenshots. Reviewed by a code reviewer and an SEO reviewer. **Merged without trying the Vercel preview, at Daniel's call**; the built site was checked locally in light and dark at desktop and phone widths. Spec and plan are in `docs/superpowers/`.
 - **`expo-sdk-58`** (0.14.6, Nov 27, 2026): Expo SDK 58 (React Native 0.88, React 19.3) with Jest 30 and Testing Library 14. Web safe-area insets kept by wrapping the app in the safe-area library's provider; async routes off on the web. Daniel confirmed on his phone: Safari and home screen, upright and sideways, pickers, Settings, History, and sounds after switching apps. `npm audit --omit=dev` has no high findings; `glob` and `minimatch` (moderate, build and test tooling only) are accepted. Plan is in `docs/superpowers/plans/`.
 - **`dependency-refresh`** (0.14.5, Nov 27, 2026): 10 Expo packages brought to SDK 57's expected versions and `npm audit fix` (no `--force`) applied; `expo-doctor` passes 21/21. `npm audit` went from 21 findings to 2, both accepted: `decode-uri-component` (high, ships in the web bundle through `expo-router`; only a crafted link freezing the visitor's own tab; fixed by `expo-sdk-58`, and an override isn't possible because the fixed version can't be loaded by `query-string` 7) and `minimatch` (moderate, only in Expo's native build tooling).
 - **`dependency-guardrails`** (0.14.4, Nov 27, 2026): Vercel runs `npm run check` (lint, typecheck, tests) before every build; `npm run deps:report`; one lockfile; install-script denials; other worktrees ignored; the dated monthly reminder and dependency rules in AGENTS.md. Spec and plan are in `docs/superpowers/`.
@@ -95,6 +115,31 @@ Each item has a short **slug**. That slug is also the item's branch name and app
 ## Decision log
 
 Newest first. Add an entry whenever an item's scope or approach changes after it's agreed, or the planning process in `AGENTS.md` changes.
+
+- **2026-11-28: keeping the public pages true as the app changes** (`about-page`).
+  - AGENTS.md's Releases section gains "Keep the public pages true": when a release changes what the timer does or how it looks, the About page, the structured data, `llms.txt`, the screenshots and the sitemap date are updated in the same branch.
+  - A test compares the colors, sounds and default favorites the pages mention with the app's code, and fails the build when they differ.
+  - `npm run screenshots` retakes the About page's phone screenshots from the current app, with a frozen clock so they come out the same every time. It drives the installed Chrome directly, so it adds no packages.
+  - Daniel chose all three, including building the script now rather than later.
+
+- **2026-11-28: SEO review of the About page applied** (`about-page`).
+  - The About page's title leads with what parents search for ("Free Visual Timer for Kids, Made by a Parent | Color Chime"), since it's the site's only page with text.
+  - The timer's page gets text inside `<noscript>`, which only crawlers that skip JavaScript see, with a link to the About page. The timer screen doesn't change.
+  - "Parents use" and "families use" are now banned wording, like "used by": we say "for parents to use".
+  - `getting-mentioned` moved from Ideas to Next.
+  - Daniel's follow-up calls: an "At a glance" feature list and two phone screenshots added (a list of facts, unlike the removed "How it works" steps), two unproven sentences cut, and no contact email in the footer.
+
+- **2026-11-28: About page trimmed and retold** (`about-page`).
+  - "How it works" and the questions section were removed: they repeated what the timer shows and weren't likely to help search. Daniel asked to keep only content that helps people find the page.
+  - The privacy answer stays as a short note at the end, so the page still says what's saved and that some visits are recorded.
+  - "Why I made it" now tells Daniel's actual reasons: ads on other timers, big buttons his son can use, his son picking the color and sound, and multicolor mode for his daycare friends.
+  - The page was also restyled in the app's look (Lato, dials in the timer colors).
+
+- **2026-11-28: Color Chime is for parents, not for kids** (`about-page`).
+  - We target parents of young children looking for a visual timer to use with their kids. It should feel good to children up to about age 10, but nothing is written to them. Teachers and kids who need to see time are mentioned only by what the timer can do.
+  - No claims we can't back up: no "used by", no health or behavior benefits, no naming ADHD or autism without a linked source Daniel has seen.
+  - Recorded in `docs/audience.md`, which public pages, `llms.txt` and the store listings follow.
+  - Settles the open question in `store-listings`: listed as a tool for parents, not in Apple's Kids Category or Google Play's Families program.
 
 - **2026-11-27: how dependencies are kept current** (`dependency-guardrails`).
   - AGENTS.md gains "Keeping up to date": a dated reminder, due every 30 days, that any session offers when the date has passed. It covers Daniel's Mac tools and `npm run deps:report`. Daniel chose this over a calendar reminder or automatic updates.

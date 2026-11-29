@@ -59,7 +59,8 @@
     "test": "jest",
     "typecheck": "tsc --noEmit",
     "check": "expo lint && tsc --noEmit && jest --ci --testTimeout=30000",
-    "deps:report": "bash scripts/deps-report.sh"
+    "deps:report": "bash scripts/deps-report.sh",
+    "screenshots": "node scripts/screenshots.mjs"
   },
   "private": true,
   "engines": {

@@ -23,6 +23,11 @@ describe('checks before anything goes live', () => {
     expect(scripts.check).toContain('jest');
   });
 
+  it('sends /about/ to /about rather than into the app', () => {
+    // Without this, /about/ misses public/about.html and the catch-all rewrite opens the timer.
+    expect((vercel as { trailingSlash?: boolean }).trailingSlash).toBe(false);
+  });
+
   it('uses one package manager, npm', () => {
     expect(existsSync('package-lock.json')).toBe(true);
     for (const other of ['bun.lock', 'bun.lockb', 'yarn.lock', 'pnpm-lock.yaml']) {

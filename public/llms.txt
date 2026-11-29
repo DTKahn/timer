@@ -1,6 +1,6 @@
 # Color Chime
 
-> Color Chime is a free, colorful visual timer for kids, made for parents and teachers. You pick a time, a color, and a sound. A colored dial shrinks as time runs out, so children who can't read a clock yet can see how much time is left, and a chime plays when time is up.
+> Color Chime is a free, colorful visual timer for parents to use with their young kids. You pick a time, a color, and a sound. A colored dial shrinks as time runs out, so children who can't read a clock yet can see how much time is left, and a chime plays when time is up. Daniel, a dad, made it for his son after finding that other visual timers were covered in ads. The color and sound pickers are made for little fingers.
 
 It runs in any web browser at https://colorchime.com, on phones, tablets, computers, and classroom screens. There's nothing to install, no account, and no ads. On a phone or tablet it can be added to the home screen and opened like an app.
 
@@ -16,14 +16,22 @@ It runs in any web browser at https://colorchime.com, on phones, tablets, comput
 
 ## Good for
 
-- Routines with young children (about ages 2 to 10): tidying up, brushing teeth, getting dressed, bedtime, screen time, taking turns.
-- Classrooms: transitions, centers, tests, and clean-up, shown on a projector or smart board.
-- Anyone who finds it easier to see time pass than to read numbers.
+Everyday moments with young children (about ages 2 to 10), especially transitions, when one thing ends and the next begins:
+
+- Brushing teeth for two minutes.
+- Getting out the door in the morning: how long breakfast lasts before getting dressed.
+- Leaving the playground or daycare: how long until it's time to get in the car.
+- When screen time ends, tidy-up, bath time, and bedtime.
+- Taking turns with a toy, and waiting for something, like cookies in the oven.
+- A group of kids: pick several colors and the dial splits into rings, so each child has their own color.
+
+It also works on a classroom projector or smart board, and for any child who finds it easier to see time pass than to read numbers.
 
 ## Privacy
 
-Color Chime has no accounts and no ads. Settings, favorites, and history are saved only in the browser on the device being used. The site uses analytics services (Vercel Web Analytics and PostHog) to learn how the timer is used, such as which buttons are tapped, so confusing parts can be fixed.
+Color Chime has no accounts and no ads. Settings, favorites, and history are saved only in the browser on the device being used. The site uses analytics services (Vercel Web Analytics and PostHog) to learn how the timer is used, such as which buttons are tapped, and PostHog records some visits to see where people get stuck, with anything typed hidden. That way confusing parts can be fixed.
 
 ## Links
 
 - [Color Chime](https://colorchime.com): open the timer
+- [About Color Chime](https://colorchime.com/about): why it was made, and the everyday moments parents can use it for
