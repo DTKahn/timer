@@ -1,6 +1,6 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { History, Settings, type LucideIcon } from 'lucide-react-native';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Keyboard,
   type LayoutChangeEvent,
@@ -21,6 +21,7 @@ import { MaxContentWidth, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useSettings } from '@/store/settings';
 import { useTimer } from '@/store/timer';
+import { parseTimerLink } from '@/timer/timer-link';
 
 type Size = { width: number; height: number };
 
@@ -34,6 +35,16 @@ export default function TimerScreen() {
   const timer = useTimer((s) => s.timer);
   const setDuration = useTimer((s) => s.setDuration);
   const [draftEmpty, setDraftEmpty] = useState(false);
+
+  // A link like /?t=2m opens the timer set to that time, waiting for Start. The time is then taken
+  // out of the address, so reloading the page can't reset a timer that's running.
+  const { t } = useLocalSearchParams<{ t?: string | string[] }>();
+  useEffect(() => {
+    const durationMs = parseTimerLink(t);
+    if (durationMs === null) return;
+    setDuration(durationMs);
+    router.setParams({ t: undefined });
+  }, [t, setDuration]);
 
   // Everything is sized to the space the screen actually gets, measured after every change. The
   // window's size is only a first guess: in iOS Safari it can lag behind after turning the phone.
