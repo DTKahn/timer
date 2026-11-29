@@ -51,7 +51,7 @@ describe('the About page', () => {
   });
 
   it('tells why Daniel made it, in his own words', () => {
-    for (const text of ['had ads', 'big buttons', 'picks the color and the sound himself', 'daycare', 'own color']) {
+    for (const text of ['covered in ads', 'little fingers', 'toothbrushing', 'multi-color mode', 'daycare pickup']) {
       expect(visible).toContain(text);
     }
   });

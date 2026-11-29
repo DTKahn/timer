@@ -20,11 +20,11 @@ Why this matters beyond wording:
 
 The page can say these things because they are true. They're the core of the story, told in Daniel's voice:
 
-- **Why:** the timers he found online had ads on them and didn't feel made for young children. He wanted something he could just open, with a simple screen and big buttons his son could use himself.
-- **His son picks** the color and the sound himself.
-- **Toothbrushing:** a two-minute timer for brushing teeth.
-- **Mornings:** showing his toddler how much time is left to eat breakfast before getting dressed to leave.
-- **Daycare:** used with his son's friends, playing outside before it's time to get in the car. Multicolor mode was added so every child could pick their own color.
+- **Why:** other visual timers he found were covered in ads, and he wanted something his son could use himself. The color and sound pickers are designed with little fingers in mind.
+- **Every day:** toothbrushing, and transitions: how much time is left at the park, to eat breakfast before daycare, before heading home.
+- **Multi-color mode:** used when his son's friends are around, so everyone picks a color. It came about after several crying toddlers couldn't all pick the color at daycare pickup.
+
+The text of "Why I made it" is Daniel's own (Nov 28), lightly edited for flow. Change its substance only with him.
 
 Daniel signs as "Daniel", first name only.
 
