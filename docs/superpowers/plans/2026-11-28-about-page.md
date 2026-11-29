@@ -121,3 +121,7 @@
 - [ ] **Step 2: Run** `npx expo export -p web` and confirm `dist/about.html` exists.
 - [ ] **Step 3:** Serve `dist/` locally and open `/about.html` in the browser pane: light and dark, 375px and 320px wide, every link works, and the "Open the timer" button reaches the timer. Open Settings in the app and follow the About row.
 - [ ] **Step 4:** After Daniel pushes, try the Vercel preview: `/about`, `/about.html` and `/about/` all show the page, and `curl` of `/about` returns the full text (no JavaScript needed).
+
+## Release
+
+Released as 0.15.0 on Nov 28, 2026. Daniel chose to skip trying the Vercel preview (Task 5, Step 4). The built site was checked locally instead: light and dark, desktop, 375px and 320px wide, the Settings row, and the timer unchanged. `/about.html` and `/about/` redirects are checked on the live site after release.

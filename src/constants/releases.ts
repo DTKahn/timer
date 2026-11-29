@@ -12,7 +12,7 @@ export type Release = {
 export const RELEASES: Release[] = [
   {
     version: '0.15.0',
-    date: 'Nov 28, 2026, 15:45',
+    date: 'Nov 28, 2026, 22:13',
     name: 'An About page',
     changes: [
       'There’s a new About page that explains what Color Chime is and how families use it.',

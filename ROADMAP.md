@@ -13,8 +13,6 @@ Each item has a short **slug**. That slug is also the item's branch name and app
 
 ## In progress
 
-- **`about-page`: an About page for search and AI assistants.** A hand-written page at `/about`, written to parents in Daniel's voice, reached from one row in Settings, the sitemap and `llms.txt`. The timer screen doesn't change. Who it's for and what it may claim are in `docs/audience.md`. Spec and plan are in `docs/superpowers/` (approved Nov 28).
-  - **After it ships:** in Google Search Console, inspect `/about` and request indexing; submit it in Bing Webmaster Tools; check Vercel's Firewall isn't blocking AI bots; check `curl -A GPTBot https://colorchime.com/about` returns the full page.
 - **`paper-collage`: construction-paper look.** A hand-made, cut-paper style for the timer.
   - Spikes on `paper-a-svg` (SVG paper pieces), `paper-b-skia` (Skia) and `paper-c-images` (pre-drawn images). `paper-collage` is ahead of them.
   - No spec yet.
@@ -49,6 +47,7 @@ Each item has a short **slug**. That slug is also the item's branch name and app
   - **Before starting, Daniel:** run a trademark search for "Color Chime" and "Colour Chime".
   - **Must happen before** `ios-testflight` or `android-play-store`.
 
+- **`about-page-indexing`: get the About page indexed (right after 0.15.0).** In Google Search Console, inspect `/about` and request indexing; submit it in Bing Webmaster Tools; check Vercel's Firewall isn't blocking AI bots; check `curl -A GPTBot https://colorchime.com/about` returns the full page.
 - **`search-query-review`: check what people actually search for.** About four weeks after `about-page` ships (around Dec 26, 2026), look at the real search queries in Google Search Console and Bing Webmaster Tools, update the word list in `docs/audience.md`, and adjust the About page's headings to match.
 - **`getting-mentioned`: get Color Chime mentioned elsewhere.** AI assistants and search mostly recommend what other sites mention, and the SEO review of the About page (Nov 28) called this the biggest long-term lever. Point everything at the About page. In order:
   - Find roundups like "best free visual timer for kids" and "visual timer app no ads", and email their authors with Daniel's story (a dad who couldn't find an ad-free one).
@@ -101,6 +100,7 @@ Each item has a short **slug**. That slug is also the item's branch name and app
 
 ## Done
 
+- **`about-page`** (0.15.0, Nov 28, 2026): an About page at `/about` for search and AI assistants, written to parents, with "Why I made Color Chime" in Daniel's own words, the uses with dials in the timer colors, an "At a glance" list with two phone screenshots, and a short privacy note. Restyled in the app's look (Lato, dials). Reached from a Settings row, the sitemap, `llms.txt`, and new crawler-only text on the timer's page. `docs/audience.md` records who we write for and what we never claim; tests enforce the banned claims and keep the feature facts in step with the app; `npm run screenshots` retakes the screenshots. Reviewed by a code reviewer and an SEO reviewer. **Merged without trying the Vercel preview, at Daniel's call**; the built site was checked locally in light and dark at desktop and phone widths. Spec and plan are in `docs/superpowers/`.
 - **`expo-sdk-58`** (0.14.6, Nov 27, 2026): Expo SDK 58 (React Native 0.88, React 19.3) with Jest 30 and Testing Library 14. Web safe-area insets kept by wrapping the app in the safe-area library's provider; async routes off on the web. Daniel confirmed on his phone: Safari and home screen, upright and sideways, pickers, Settings, History, and sounds after switching apps. `npm audit --omit=dev` has no high findings; `glob` and `minimatch` (moderate, build and test tooling only) are accepted. Plan is in `docs/superpowers/plans/`.
 - **`dependency-refresh`** (0.14.5, Nov 27, 2026): 10 Expo packages brought to SDK 57's expected versions and `npm audit fix` (no `--force`) applied; `expo-doctor` passes 21/21. `npm audit` went from 21 findings to 2, both accepted: `decode-uri-component` (high, ships in the web bundle through `expo-router`; only a crafted link freezing the visitor's own tab; fixed by `expo-sdk-58`, and an override isn't possible because the fixed version can't be loaded by `query-string` 7) and `minimatch` (moderate, only in Expo's native build tooling).
 - **`dependency-guardrails`** (0.14.4, Nov 27, 2026): Vercel runs `npm run check` (lint, typecheck, tests) before every build; `npm run deps:report`; one lockfile; install-script denials; other worktrees ignored; the dated monthly reminder and dependency rules in AGENTS.md. Spec and plan are in `docs/superpowers/`.
