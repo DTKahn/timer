@@ -9,6 +9,8 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { startAnalytics } from '@/analytics/start-analytics';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
+import { applyAppearance } from '@/platform/appearance';
+import { useSettings } from '@/store/settings';
 import { useStoresHydrated } from '@/hooks/use-stores-hydrated';
 import { TimerEffects } from '@/timer/timer-effects';
 
@@ -20,7 +22,8 @@ const themes = {
 };
 
 export default function RootLayout() {
-  const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
+  const scheme = useColorScheme();
+  const appearance = useSettings((s) => s.appearance);
   const hydrated = useStoresHydrated();
   const [fontsLoaded, fontError] = useFonts({ Lato_400Regular, Lato_700Bold });
   // A font failure falls back to system fonts rather than blocking the app.
@@ -29,6 +32,11 @@ export default function RootLayout() {
   useEffect(() => {
     startAnalytics();
   }, []);
+
+  // Light or dark mode picked in Settings also applies to the device's own bars and the web page.
+  useEffect(() => {
+    applyAppearance(appearance);
+  }, [appearance]);
 
   // Keep the splash up until fonts and saved timers load, so nothing flashes.
   useEffect(() => {

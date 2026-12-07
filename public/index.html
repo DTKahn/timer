@@ -111,7 +111,32 @@
           background-color: #141619;
         }
       }
+      /* Light or dark mode picked in Settings, set by the script below and by src/platform/appearance.web.ts. */
+      html[data-appearance='light'] {
+        background-color: #e9ecef;
+        color-scheme: light;
+      }
+      html[data-appearance='dark'] {
+        background-color: #141619;
+        color-scheme: dark;
+      }
     </style>
+    <script>
+      // Applies light or dark mode picked in Settings before the app loads, so the page doesn't
+      // flash the device's look first. Mirrors src/platform/appearance.web.ts; the app's saved
+      // settings are in localStorage under "settings".
+      (function () {
+        try {
+          var appearance = JSON.parse(localStorage.getItem('settings')).state.appearance;
+          if (appearance !== 'light' && appearance !== 'dark') return;
+          document.documentElement.dataset.appearance = appearance;
+          var color = appearance === 'dark' ? '#141619' : '#E9ECEF';
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
+            meta.setAttribute('content', color);
+          });
+        } catch (e) {}
+      })();
+    </script>
   </head>
 
   <body>

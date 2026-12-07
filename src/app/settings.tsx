@@ -6,6 +6,7 @@ import { useState } from 'react';
 
 import { SHOW_IN_REPLAYS } from '@/analytics/show-in-replays';
 import { AboutLink } from '@/components/about-link';
+import { AppearancePicker } from '@/components/appearance-picker';
 import { ColorModeSwitch, ColorSwatches } from '@/components/color-swatches';
 import { Sheet } from '@/components/sheet';
 import { ThemedText } from '@/components/themed-text';
@@ -75,6 +76,10 @@ export default function SettingsScreen() {
               </ThemedText>
             </View>
           )}
+        </Section>
+
+        <Section title="Appearance">
+          <AppearancePicker />
         </Section>
 
         <Section title="When time is up">
