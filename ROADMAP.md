@@ -13,11 +13,6 @@ Each item has a short **slug**. That slug is also the item's branch name and app
 
 ## In progress
 
-- **`appearance-setting`: choose Light or Dark in Settings.** Settings gains System / Light / Dark; System (the default) follows the device as today.
-  - Spec approved Dec 7 (`docs/superpowers/specs/2026-12-07-appearance-setting-design.md`). Built as 0.17.0; `npm run check` passes on Node 26, and the web build was checked in a browser (dark chosen on a light device, reload, back to system default).
-  - **To do before merging:** try the Vercel preview, and set the release `date` in `src/constants/releases.ts` to the merge time (it holds a placeholder). iOS and Android haven't been tried: the status bar and keyboard following the choice there relies on React Native's `Appearance.setColorScheme`.
-  - No plan doc: a small change in a few files, built straight from the spec. Note for Daniel's OK.
-  - Built on the session branch `claude/confident-ritchie-dfapgp` rather than a branch named after the slug, because cloud sessions can only push to their assigned branch.
 - **`paper-collage`: construction-paper look.** A hand-made, cut-paper style for the timer.
   - Spikes on `paper-a-svg` (SVG paper pieces), `paper-b-skia` (Skia) and `paper-c-images` (pre-drawn images). `paper-collage` is ahead of them.
   - No spec yet.
@@ -78,6 +73,7 @@ Each item has a short **slug**. That slug is also the item's branch name and app
 
 ## Ideas
 
+- **Light and dark mode on iOS and Android (from `appearance-setting`):** when the native apps are built, check that picking Light or Dark mode also changes the status bar, keyboard and alerts, and that going back to System default follows the phone again straight away.
 - **About page polish (from the `about-page` review, Nov 28):**
   - Check on an iPhone home-screen install that the About page's header clears the notch (`viewport-fit=cover` is on; the page pads by the safe-area insets).
   - The Settings "About Color Chime" row is a small tap target right above the version line. Give it more padding or `hitSlop`.
@@ -106,6 +102,7 @@ Each item has a short **slug**. That slug is also the item's branch name and app
 
 ## Done
 
+- **`appearance-setting`** (0.17.0, Dec 6, 2026): Settings has an Appearance choice above "When time is up": System default (as before), Light mode or Dark mode. Every screen follows it; on iOS and Android the status bar and keyboard are told too (`Appearance.setColorScheme`), and on the web the page background and browser bar follow, with an inline script in `index.html` so a reload doesn't flash the device's look. Built on the session branch `claude/confident-ritchie-dfapgp`, since cloud sessions can only push there. **Released at Daniel's call without trying the Vercel preview by hand and without a plan doc** (a small change built straight from the spec); the preview built and passed `npm run check`, and the web build was checked in a browser. Not yet tried on iOS or Android. Spec is in `docs/superpowers/specs/`.
 - **`timer-links`** (0.16.0, Nov 28, 2026): a link like `colorchime.com/?t=2m` opens the timer set to 2 minutes, waiting for Start (`?t=1m30s`, `?t=1.5m` and `?t=1h30m15s` work too, and a number on its own is minutes, so `?t=2` is the same). A running timer is replaced, and `?t=` is cleared from the address so a reload can't reset it. Expo Router (SDK 58) drops an address change made while the app first draws, so the clearing waits one tick. The About page's toothbrushing link opens a 2-minute timer; the About page, structured data and `llms.txt` mention the links. Checked locally on the dev server and a production build. Spec and plan are in `docs/superpowers/`.
 - **`about-page`** (0.15.0, Nov 28, 2026): an About page at `/about` for search and AI assistants, written to parents, with "Why I made Color Chime" in Daniel's own words, the uses with dials in the timer colors, an "At a glance" list with two phone screenshots, and a short privacy note. Restyled in the app's look (Lato, dials). Reached from a Settings row, the sitemap, `llms.txt`, and new crawler-only text on the timer's page. `docs/audience.md` records who we write for and what we never claim; tests enforce the banned claims and keep the feature facts in step with the app; `npm run screenshots` retakes the screenshots. Reviewed by a code reviewer and an SEO reviewer. **Merged without trying the Vercel preview, at Daniel's call**; the built site was checked locally in light and dark at desktop and phone widths. Spec and plan are in `docs/superpowers/`.
 - **`expo-sdk-58`** (0.14.6, Nov 27, 2026): Expo SDK 58 (React Native 0.88, React 19.3) with Jest 30 and Testing Library 14. Web safe-area insets kept by wrapping the app in the safe-area library's provider; async routes off on the web. Daniel confirmed on his phone: Safari and home screen, upright and sideways, pickers, Settings, History, and sounds after switching apps. `npm audit --omit=dev` has no high findings; `glob` and `minimatch` (moderate, build and test tooling only) are accepted. Plan is in `docs/superpowers/plans/`.

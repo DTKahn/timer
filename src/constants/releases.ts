@@ -12,7 +12,7 @@ export type Release = {
 export const RELEASES: Release[] = [
   {
     version: '0.17.0',
-    date: 'Dec 7, 2026, 12:00',
+    date: 'Dec 6, 2026, 19:00',
     name: 'Choose light or dark mode',
     changes: [
       'Settings has a new Appearance choice: keep the timer in light mode or dark mode, or leave it on system default to follow your device.',
