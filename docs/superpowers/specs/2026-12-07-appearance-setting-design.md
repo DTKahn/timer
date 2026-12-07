@@ -14,24 +14,25 @@ One place decides the scheme, and everything that already asks for it keeps aski
 
 1. **Setting.** `src/store/settings.ts` gains `appearance: 'system' | 'light' | 'dark'` (default `'system'`) and `setAppearance`. No store version bump: settings saved before this have no `appearance`, so they get the default, and the hook treats any unknown value as the system default.
 2. **Hook.** `src/hooks/use-color-scheme.ts` stops re-exporting React Native's hook and becomes ours: it reads `appearance`, and for `'system'` returns React Native's `useColorScheme()`; otherwise it returns the chosen scheme. `useTheme()` and the root layout already call this hook, so every screen, the navigation theme and the dial follow with no other changes.
-3. **Native system UI (iOS and Android).** When the setting changes, call React Native's `Appearance.setColorScheme(...)` so the status bar, keyboard, alerts and native switches match too (`'unspecified'` for System). Checked against the SDK 58 / React Native 0.88 docs before building; the web skips it.
-4. **Web page background.** `public/index.html` paints the page background from `prefers-color-scheme` before the app loads. With Light or Dark chosen against the device, that edge (visible on iOS while rotating, and for a moment while loading) would be the wrong color. The app will set `color-scheme` and the background color on `<html>`, and the `theme-color` meta tags, to the chosen scheme once it loads. A small inline script in `index.html` could also read the saved setting from `localStorage` before the app loads, to remove the brief flash on first paint (see question 2).
+3. **Native system UI (iOS and Android).** When the setting changes, call React Native's `Appearance.setColorScheme(...)` so the status bar, keyboard, alerts and native switches match too (`'auto'` for the system default, which removes the override; checked in React Native 0.88's source). In `src/platform/appearance.ts`.
+4. **Web page background.** `public/index.html` paints the page background from `prefers-color-scheme` before the app loads. With Light or Dark chosen against the device, that edge (visible on iOS while rotating, and for a moment while loading) would be the wrong color. So `src/platform/appearance.web.ts` sets `data-appearance` on `<html>` (CSS in `index.html` turns that into the background and `color-scheme`) and the `theme-color` meta tags. A small inline script in `index.html` does the same from the saved setting in `localStorage` before the app loads, so a reload doesn't flash the device's look.
 5. **Settings UI.** Three rows, one per choice, with a check in the timer color on the chosen one (`radiogroup` / `radio` roles), in `src/components/appearance-picker.tsx`. A segmented control like Single / Multiple was the first idea, but the full labels don't fit across a small phone.
 
 ## Where it goes in Settings
 
-After "When time is up" and before "Favorites" (see question 1).
+After "When time is up" and before "Favorites".
 
 ## Tests (written first)
 
-- `migrateSettings`: version 2 data gains `appearance: 'system'`; an unknown value falls back to `'system'`.
-- The hook: `'system'` follows the device; `'light'` and `'dark'` override it.
-- Settings screen: the three choices render, the saved one is selected, and pressing one saves it.
+- The store: `appearance` defaults to `'system'` and can be set.
+- The hook: `'system'` follows the device; `'light'` and `'dark'` override it; an unknown value follows the device.
+- The web page: `public/index.html`'s inline script, run in a test browser page, applies a saved choice and ignores none, the system default or unreadable settings; the app's web helper sets and clears it.
+- The Appearance rows: the three choices render, the saved one is selected, and pressing one saves it.
 
 ## Release and public pages
 
-- Release entry 0.17.0, "Light and dark mode", one change: "Choose Light or Dark in Settings to keep the timer in that look, or leave it on System to follow your device." `app.json` version 0.17.0.
-- About page "At a glance" list, the structured data in `public/index.html` and `public/about.html`, and `public/llms.txt`: mention the choice if they already describe light/dark behaviour (to check while building). Sitemap `<lastmod>` for any page that changes. No new screenshots: the timer screen doesn't change.
+- Release entry 0.17.0, "Choose light or dark mode". `app.json` version 0.17.0.
+- The About page's "At a glance" line and `public/llms.txt` now mention picking a mode in Settings; the About page's sitemap `<lastmod>` is Dec 7. The structured data already says "Light and dark mode", so it's unchanged. No new screenshots: the timer screen doesn't change.
 
 ## Not included
 
