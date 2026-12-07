@@ -20,7 +20,7 @@ One place decides the scheme, and everything that already asks for it keeps aski
 
 ## Where it goes in Settings
 
-After "When time is up" and before "Favorites".
+After "Timer color" and before "When time is up" (Daniel, Dec 7).
 
 ## Tests (written first)
 
@@ -42,5 +42,6 @@ After "When time is up" and before "Favorites".
 ## Decisions (Dec 7)
 
 - **Labels:** Daniel asked for "system default, light mode or dark mode", so the choices are "System default", "Light mode" and "Dark mode", under the heading "Appearance".
-- **Placement and web first paint:** not answered separately; built as the draft recommended (after "When time is up", with the inline script so there's no flash).
+- **Placement:** above "When time is up", at Daniel's request after seeing the first build (which had it below).
+- **Web first paint:** Daniel chose to avoid the flash, so the inline script in `index.html` applies the saved choice before the app loads.
 - **Rows instead of a segmented control:** the three labels don't fit side by side on a small phone.

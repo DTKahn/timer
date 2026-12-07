@@ -78,6 +78,10 @@ export default function SettingsScreen() {
           )}
         </Section>
 
+        <Section title="Appearance">
+          <AppearancePicker />
+        </Section>
+
         <Section title="When time is up">
           {Platform.OS !== 'web' && (
             <Toggle label="Vibrate" value={settings.haptics} onChange={() => settings.toggle('haptics')} />
@@ -87,10 +91,6 @@ export default function SettingsScreen() {
             value={settings.keepAwake}
             onChange={() => settings.toggle('keepAwake')}
           />
-        </Section>
-
-        <Section title="Appearance">
-          <AppearancePicker />
         </Section>
 
         <FavoritesSection />
