@@ -14,7 +14,9 @@ Each item has a short **slug**. That slug is also the item's branch name and app
 ## In progress
 
 - **`appearance-setting`: choose Light or Dark in Settings.** Settings gains System / Light / Dark; System (the default) follows the device as today.
-  - Spec drafted Dec 7 (`docs/superpowers/specs/2026-12-07-appearance-setting-design.md`), waiting for Daniel's approval.
+  - Spec approved Dec 7 (`docs/superpowers/specs/2026-12-07-appearance-setting-design.md`). Built as 0.17.0; `npm run check` passes on Node 26, and the web build was checked in a browser (dark chosen on a light device, reload, back to system default).
+  - **To do before merging:** try the Vercel preview, and set the release `date` in `src/constants/releases.ts` to the merge time (it holds a placeholder). iOS and Android haven't been tried: the status bar and keyboard following the choice there relies on React Native's `Appearance.setColorScheme`.
+  - No plan doc: a small change in a few files, built straight from the spec. Note for Daniel's OK.
   - Built on the session branch `claude/confident-ritchie-dfapgp` rather than a branch named after the slug, because cloud sessions can only push to their assigned branch.
 - **`paper-collage`: construction-paper look.** A hand-made, cut-paper style for the timer.
   - Spikes on `paper-a-svg` (SVG paper pieces), `paper-b-skia` (Skia) and `paper-c-images` (pre-drawn images). `paper-collage` is ahead of them.

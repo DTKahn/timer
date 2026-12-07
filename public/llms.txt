@@ -13,7 +13,7 @@ It runs in any web browser at https://colorchime.com, on phones, tablets, comput
 - Pause, resume, and reset at any time. The time left also shows in the browser tab.
 - An optional setting keeps the screen on while the timer runs.
 - A history shows timers that were run before.
-- Follows the device's light or dark mode.
+- Follows the device's light or dark mode, or stays in light or dark mode if one is chosen in Settings.
 
 ## Good for
 

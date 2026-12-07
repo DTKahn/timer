@@ -59,3 +59,16 @@ describe('multi-color selection', () => {
     expect(useSettings.getState()).toMatchObject({ multiColor: false, color: '#444444' });
   });
 });
+
+describe('appearance', () => {
+  it('follows the system by default, so saved settings from before keep working', () => {
+    expect(useSettings.getInitialState().appearance).toBe('system');
+  });
+
+  it('can be set to light or dark', () => {
+    useSettings.getState().setAppearance('dark');
+    expect(useSettings.getState().appearance).toBe('dark');
+    useSettings.getState().setAppearance('system');
+    expect(useSettings.getState().appearance).toBe('system');
+  });
+});
